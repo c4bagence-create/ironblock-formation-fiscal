@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 — Processeurs de Paiement</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FAFBFC;
+      --text: #1A1A2E;
+      --blue: #3B82F6;
+      --blue-dark: #2563EB;
+      --green: #10B981;
+      --green-dark: #059669;
+      --card-bg: #FFFFFF;
+      --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 20px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    /* MODULE HEADER */
+    .module-header { text-align: center; padding: 2.5rem 0 2rem; }
+    .module-badge {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .module-header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .module-header .subtitle {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: #6B7280;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* HEADINGS */
+    h2 {
+      font-size: clamp(1.3rem, 3.5vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 3rem 0 1rem;
+      color: var(--text);
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #E5E7EB;
+    }
+    h3 {
+      font-size: clamp(1.1rem, 3vw, 1.3rem);
+      font-weight: 700;
+      margin: 2rem 0 0.75rem;
+      color: var(--text);
+    }
+    h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.5rem;
+      color: #374151;
+    }
+
+    p { margin-bottom: 1rem; }
+    strong { font-weight: 700; }
+
+    a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--blue-dark); }
+
+    ul, ol { margin: 0.5rem 0 1.25rem 1.5rem; }
+    li { margin-bottom: 0.4rem; }
+
+    /* BOX: ANALOGY */
+    .analogy {
+      background: #EEF2FF;
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3B82F6;
+    }
+    .analogy .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #3B82F6;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .analogy p { margin-bottom: 0.5rem; }
+    .analogy p:last-child { margin-bottom: 0; }
+
+    /* BOX: WHY */
+    .why {
+      background: #ECFDF5;
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #059669;
+    }
+    .why .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #059669;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .why p { margin-bottom: 0.5rem; }
+    .why p:last-child { margin-bottom: 0; }
+
+    /* BOX: SUMMARY */
+    .summary {
+      background: #FFF8E1;
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #FFD166;
+    }
+    .summary .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #B45309;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .summary p { margin-bottom: 0.5rem; }
+    .summary p:last-child { margin-bottom: 0; }
+    .summary ul { margin-top: 0.5rem; margin-bottom: 0; }
+    .summary li:last-child { margin-bottom: 0; }
+
+    /* BOX: ALERT */
+    .alert {
+      background: #FEF2F2;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid #EF4444;
+      margin-bottom: 2rem;
+    }
+    .alert .label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #DC2626;
+      margin-bottom: 0.4rem;
+    }
+    .alert p { margin-bottom: 0.5rem; }
+    .alert p:last-child { margin-bottom: 0; }
+
+    /* BOX: WARN */
+    .warn {
+      background: #FFF7ED;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid #FF6B35;
+      margin-bottom: 2rem;
+    }
+    .warn .label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #EA580C;
+      margin-bottom: 0.4rem;
+    }
+    .warn p { margin-bottom: 0.5rem; }
+    .warn p:last-child { margin-bottom: 0; }
+
+    /* STEP CARDS */
+    .step-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem 1.25rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.04);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-content { flex: 1; }
+    .step-content strong { display: block; margin-bottom: 0.2rem; }
+    .step-content p { margin-bottom: 0; font-size: 0.95rem; color: #4B5563; }
+
+    /* FLOW DIAGRAM */
+    .flow-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0 2rem;
+      padding: 1.5rem 1rem;
+      background: #F8FAFC;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+    }
+    .flow-box {
+      background: #fff;
+      border: 2px solid var(--blue);
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .flow-arrow {
+      font-size: 1.2rem;
+      color: #94A3B8;
+      font-weight: 700;
+    }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0 2rem;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    thead th {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    thead th:first-child { border-radius: 14px 0 0 0; }
+    thead th:last-child { border-radius: 0 14px 0 0; }
+    tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:last-child td:first-child { border-radius: 0 0 0 14px; }
+    tbody tr:last-child td:last-child { border-radius: 0 0 14px 0; }
+    tbody td:first-child { font-weight: 700; color: var(--blue); }
+
+    /* PROCESSOR CARD — enhanced with left accent border */
+    .proc-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.04);
+      border-left: 4px solid var(--blue);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .proc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    }
+    .proc-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 0.25rem;
+      color: var(--text);
+    }
+    .proc-card .proc-tagline {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #6B7280;
+      margin-bottom: 0.75rem;
+    }
+    .proc-card ul { margin: 0.5rem 0 0.75rem 1.25rem; }
+    .proc-card li { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .proc-card .proc-link {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+      border: 1.5px solid var(--blue);
+      padding: 0.3rem 0.9rem;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .proc-card .proc-link:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* LINKS SECTION */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 2rem;
+    }
+    .link-item {
+      display: block;
+      padding: 0.85rem 1rem;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.04);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .link-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      color: var(--blue);
+    }
+    .link-item small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #9CA3AF;
+      margin-top: 0.2rem;
+    }
+
+    /* SECTION DIVIDER */
+    .section-divider {
+      height: 1px;
+      background: #E5E7EB;
+      margin: 2.5rem 0;
+      border: none;
+    }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 1: DARK DASHBOARD MOCKUP */
+    /* ========================================================= */
+    .dashboard { background: #1A1A2E; border-radius: 16px; overflow: hidden; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .dash-toolbar { padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dash-dot.red { background: #EF4444; }
+    .dash-dot.yellow { background: #FBBF24; }
+    .dash-dot.green { background: #22C55E; }
+    .dash-url { flex: 1; text-align: center; color: #6B7280; font-size: 0.75rem; font-family: monospace; }
+    .dash-body { padding: 1.5rem; }
+    .dash-title { color: #fff; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .metric-card { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.08); transition: background 0.2s; }
+    .metric-card:hover { background: rgba(255,255,255,0.1); }
+    .metric-name { font-size: 0.7rem; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric-value { font-size: 1.5rem; font-weight: 800; color: #fff; margin: 0.25rem 0; }
+    .metric-desc { font-size: 0.7rem; color: #6B7280; }
+    .metric-good { font-size: 0.65rem; font-weight: 700; color: #22C55E; margin-top: 0.3rem; }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 2: FEE COMPARISON BARS */
+    /* ========================================================= */
+    .fee-bars { margin: 2rem 0; background: var(--card-bg); border-radius: 16px; padding: 1.5rem; box-shadow: var(--card-shadow); }
+    .fee-bars-title { font-size: 0.8rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .fee-bar-row { display: flex; align-items: center; margin-bottom: 0.6rem; gap: 0.75rem; }
+    .fee-bar-label { width: 100px; font-weight: 700; font-size: 0.85rem; text-align: right; color: var(--text); }
+    .fee-bar-track { flex: 1; height: 28px; background: #F3F4F6; border-radius: 8px; overflow: hidden; position: relative; }
+    .fee-bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.75rem; font-size: 0.75rem; font-weight: 800; color: #fff; transition: width 0.6s ease-out; }
+    .fee-bar-fill.low { background: linear-gradient(90deg, #22C55E, #10B981); }
+    .fee-bar-fill.mid { background: linear-gradient(90deg, #F59E0B, #EAB308); }
+    .fee-bar-fill.high { background: linear-gradient(90deg, #EF4444, #DC2626); }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 3: COMPARISON SIDE-BY-SIDE */
+    /* ========================================================= */
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    .compare-card { border-radius: 16px; padding: 1.5rem; }
+    .compare-card.safe { background: #DCFCE7; border: 2px solid #22C55E; }
+    .compare-card.risky { background: #FEF2F2; border: 2px solid #FECACA; }
+    .compare-header { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .compare-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .compare-badge.safe-badge { background: #22C55E; color: #fff; }
+    .compare-badge.risky-badge { background: #EF4444; color: #fff; }
+    .compare-list { font-size: 0.85rem; color: #4B5563; line-height: 1.8; list-style: none; padding: 0; margin: 0; }
+    .compare-list li { padding-left: 1.2rem; position: relative; }
+    .compare-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; }
+    .compare-card.safe .compare-list li::before { background: #22C55E; }
+    .compare-card.risky .compare-list li::before { background: #EF4444; }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 4: DECISION FLOWCHART */
+    /* ========================================================= */
+    .flowchart { display: flex; flex-direction: column; align-items: center; gap: 0; margin-bottom: 2rem; }
+    .fc-step { background: var(--card-bg); border-radius: 14px; padding: 1rem 1.5rem; text-align: center; box-shadow: var(--card-shadow); width: 100%; max-width: 420px; font-size: 0.95rem; font-weight: 600; }
+    .fc-step.start { background: var(--blue); color: #fff; font-weight: 800; }
+    .fc-step.decision { background: #FFF7ED; border: 2px solid #FF6B35; }
+    .fc-step.yes { background: #DCFCE7; border: 2px solid #22C55E; font-size: 0.85rem; }
+    .fc-step.no { background: #FEF2F2; border: 2px solid #FECACA; font-size: 0.85rem; }
+    .fc-step.final { background: linear-gradient(135deg, #3B82F6, #2563EB); color: #fff; font-weight: 800; }
+    .fc-arrow { font-size: 1.5rem; color: #D1D5DB; padding: 0.3rem 0; font-weight: 700; }
+    .fc-branch { display: flex; gap: 0.75rem; width: 100%; max-width: 420px; }
+    .fc-branch .fc-step { flex: 1; font-size: 0.85rem; }
+    .fc-branch-labels { display: flex; gap: 0.75rem; width: 100%; max-width: 420px; }
+    .fc-branch-label { flex: 1; text-align: center; font-size: 0.75rem; font-weight: 700; color: #6B7280; }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 5: PIE CHART */
+    /* ========================================================= */
+    .pie-chart { display: flex; flex-direction: column; align-items: center; background: var(--card-bg); border-radius: 16px; box-shadow: var(--card-shadow); padding: 1.75rem; margin-bottom: 2rem; }
+    .pie-chart-title { font-size: 0.8rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1.25rem; }
+    .pie-visual { width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(#3B82F6 0% 42%, #10B981 42% 68%, #F59E0B 68% 82%, #8B5CF6 82% 92%, #EF4444 92% 100%); margin-bottom: 1.5rem; box-shadow: 0 4px 16px rgba(0,0,0,0.1); position: relative; }
+    .pie-visual::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; background: var(--card-bg); border-radius: 50%; }
+    .pie-legend { width: 100%; display: flex; flex-direction: column; gap: 0.5rem; }
+    .pie-legend-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; padding: 0.5rem 0; border-bottom: 1px solid #F3F4F6; }
+    .pie-legend-item:last-child { border-bottom: none; }
+    .pie-legend-left { display: flex; align-items: center; gap: 0.6rem; }
+    .pie-color-box { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+    .pie-legend-pct { font-weight: 800; color: var(--text); }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 6: CHARGEBACK RISK METER */
+    /* ========================================================= */
+    .risk-meter { background: var(--card-bg); border-radius: 16px; box-shadow: var(--card-shadow); padding: 1.5rem; margin-bottom: 2rem; }
+    .risk-meter-title { font-size: 0.8rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .risk-bar { display: flex; height: 48px; border-radius: 10px; overflow: hidden; margin-bottom: 0.75rem; }
+    .risk-zone { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: #fff; }
+    .risk-zone.safe { background: linear-gradient(135deg, #22C55E, #10B981); flex: 3; }
+    .risk-zone.warning { background: linear-gradient(135deg, #F59E0B, #EF4444); flex: 2; }
+    .risk-zone.danger { background: linear-gradient(135deg, #EF4444, #DC2626); flex: 1; }
+    .risk-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: #6B7280; font-weight: 600; }
+    .risk-indicator { width: 100%; display: flex; justify-content: space-around; margin-top: 0.5rem; }
+    .risk-indicator-item { text-align: center; font-size: 0.7rem; color: #6B7280; }
+    .risk-indicator-item strong { display: block; font-size: 0.8rem; }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 7: SETTLEMENT TIMELINE */
+    /* ========================================================= */
+    .settlement-timeline { display: flex; align-items: stretch; gap: 0; margin: 1.5rem 0 2rem; background: var(--card-bg); border-radius: 16px; box-shadow: var(--card-shadow); overflow: hidden; }
+    .settle-phase { flex: 1; padding: 1.25rem 0.75rem; text-align: center; border-right: 1px solid #F3F4F6; position: relative; }
+    .settle-phase:last-child { border-right: none; }
+    .settle-phase::after { content: ""; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 6px solid #D1D5DB; z-index: 1; }
+    .settle-phase:last-child::after { display: none; }
+    .settle-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .settle-label { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.2rem; color: var(--text); }
+    .settle-time { font-size: 0.75rem; color: #6B7280; font-weight: 600; }
+    .settle-phase:first-child { background: #EEF2FF; }
+    .settle-phase:last-child { background: #ECFDF5; }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 8: CRYPTO VS TRADITIONAL */
+    /* ========================================================= */
+    .vs-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; margin-bottom: 2rem; align-items: stretch; }
+    .vs-card { background: var(--card-bg); border-radius: 16px; padding: 1.5rem; box-shadow: var(--card-shadow); }
+    .vs-card-title { font-weight: 800; font-size: 1rem; margin-bottom: 1rem; color: var(--text); }
+    .vs-list { list-style: none; margin: 0; padding: 0; }
+    .vs-list li { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #F3F4F6; font-size: 0.85rem; }
+    .vs-list li:last-child { border-bottom: none; }
+    .vs-list .vs-label { color: #6B7280; font-weight: 600; }
+    .vs-list .vs-value { font-weight: 700; color: var(--text); text-align: right; }
+    .vs-divider { display: flex; align-items: center; justify-content: center; padding: 0 0.75rem; font-weight: 800; font-size: 1.2rem; color: #D1D5DB; }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 9: COST CALCULATOR */
+    /* ========================================================= */
+    .calculator { background: var(--card-bg); border-radius: 16px; box-shadow: var(--card-shadow); padding: 1.5rem 1.75rem; margin-bottom: 2rem; text-align: center; }
+    .calc-label { font-size: 0.75rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem; }
+    .calc-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .calc-part { background: #EEF2FF; border: 2px solid var(--blue); border-radius: 10px; padding: 0.5rem 0.85rem; font-weight: 700; color: var(--blue); }
+    .calc-op { font-size: 1.3rem; font-weight: 800; color: #D1D5DB; }
+    .calc-result { background: var(--blue); color: #fff; border-radius: 10px; padding: 0.5rem 1rem; font-weight: 800; font-size: 0.95rem; }
+    .calc-final { margin-top: 0.5rem; font-size: 1.1rem; font-weight: 800; color: var(--green-dark); }
+
+    /* ========================================================= */
+    /* VISUAL COMPONENT 10: TIPS BOX */
+    /* ========================================================= */
+    .tips { background: linear-gradient(135deg, #EEF2FF, #E0E7FF); border-radius: 16px; padding: 1.75rem; margin-bottom: 2rem; border: 2px solid #C7D2FE; }
+    .tips .label { font-size: 0.85rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .tips ul { margin: 0; }
+    .tips li { margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .tips li:last-child { margin-bottom: 0; }
+
+    /* ========================================================= */
+    /* RESPONSIVE */
+    /* ========================================================= */
+    @media (max-width: 600px) {
+      .container { padding: 1.25rem 1rem 2.5rem; }
+      .module-header { padding: 1.5rem 0 1.25rem; }
+      .module-header h1 { font-size: clamp(1.5rem, 5vw, 1.9rem); }
+      h2 { font-size: 1.25rem; margin-top: 2.25rem; }
+      h3 { font-size: 1.1rem; }
+      .analogy, .why, .summary { padding: 1.25rem 1.25rem; }
+      .alert, .warn { padding: 1rem 1.25rem; }
+      .proc-card { padding: 1.25rem; }
+      .step-card { padding: 1rem; gap: 0.75rem; }
+      .step-num { width: 34px; height: 34px; font-size: 0.85rem; }
+      .flow-diagram { flex-direction: column; gap: 0.35rem; padding: 1rem; }
+      .flow-arrow { transform: rotate(90deg); }
+      table { font-size: 0.8rem; }
+      thead th { padding: 0.65rem 0.75rem; font-size: 0.7rem; }
+      tbody td { padding: 0.6rem 0.75rem; }
+      .links-grid { grid-template-columns: 1fr; }
+
+      /* Dashboard */
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric-value { font-size: 1.2rem; }
+
+      /* Fee bars */
+      .fee-bar-label { width: 75px; font-size: 0.75rem; }
+
+      /* Comparison */
+      .comparison { grid-template-columns: 1fr; }
+
+      /* Flowchart */
+      .fc-branch { flex-direction: column; gap: 0.5rem; }
+      .fc-branch-labels { flex-direction: column; gap: 0; }
+
+      /* Pie chart */
+      .pie-visual { width: 160px; height: 160px; }
+      .pie-visual::after { width: 60px; height: 60px; }
+
+      /* Settlement timeline */
+      .settlement-timeline { flex-direction: column; }
+      .settle-phase { border-right: none; border-bottom: 1px solid #F3F4F6; padding: 1rem; }
+      .settle-phase:last-child { border-bottom: none; }
+      .settle-phase::after { display: none; }
+
+      /* VS grid */
+      .vs-grid { grid-template-columns: 1fr; gap: 0; }
+      .vs-divider { padding: 0.75rem 0; }
+
+      /* Calculator */
+      .calc-row { gap: 0.35rem; }
+      .calc-part { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
+
+      /* Tips */
+      .tips { padding: 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .proc-card, .link-item, .step-card, .metric-card, .fee-bar-fill {
+        transition: none !important;
+      }
+      .proc-card:hover, .link-item:hover, .step-card:hover {
+        transform: none !important;
+      }
+    }
+  </style>
+<style>html:not(._auth) body>*:not(script):not(noscript):not(style){display:none!important;}*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}</style><noscript><meta http-equiv="refresh" content="0;url=index.html"></noscript><meta name="robots" content="noindex,nofollow"></head>
+<body>
+<script>(function(){var a=localStorage.getItem("_fsc"),t=localStorage.getItem("_fsc_t"),v=a==="g5h8j2n4"&&t&&(Date.now()-parseInt(t))<86400000;if(!v){localStorage.removeItem("_fsc");localStorage.removeItem("_fsc_t");window.location.replace("index.html");return;}document.documentElement.classList.add("_auth");document.addEventListener("contextmenu",function(e){e.preventDefault();});document.addEventListener("keydown",function(e){if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&(e.key==="I"||e.key==="J"||e.key==="C"))||(e.ctrlKey&&(e.key==="u"||e.key==="U"||e.key==="s"||e.key==="S"||e.key==="p"||e.key==="P"))){e.preventDefault();return false;}});document.addEventListener("copy",function(e){e.preventDefault();});document.addEventListener("selectstart",function(e){e.preventDefault();});document.addEventListener("dragstart",function(e){e.preventDefault();});}());</script>
+
+<main class="container">
+
+  <header class="module-header">
+    <span class="module-badge">MODULE 2</span>
+    <h1>Processeurs de Paiement</h1>
+    <p class="subtitle">Stripe, PayPal, crypto, high-risk — tout pour encaisser en ligne</p>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: C'EST QUOI UN PROCESSEUR DE PAIEMENT ? -->
+  <!-- ============================================================ -->
+
+  <h2>1. C'est quoi un processeur de paiement ?</h2>
+
+  <div class="analogy">
+    <div class="label">Analogie</div>
+    <p>Imagine un caissier automatique entre ton client et toi. Quand quelqu'un achete sur ton site, il ne te donne pas directement l'argent. Il passe par un intermediaire qui verifie la carte, transfere les fonds, et te les envoie sur ton compte. Ce caissier automatique, c'est le processeur de paiement.</p>
+  </div>
+
+  <p>Avant d'aller plus loin, voici les termes que tu vas croiser partout. Pas besoin de les retenir par coeur, mais comprends la difference :</p>
+
+  <h4>Les 4 acteurs du paiement en ligne</h4>
+  <ul>
+    <li><strong>PSP (Payment Service Provider)</strong> — Le service tout-en-un que tu utilises (Stripe, PayPal, Mollie). Il regroupe plusieurs fonctions en un seul outil simple.</li>
+    <li><strong>Payment Gateway</strong> — La "porte d'entree" technique. C'est le formulaire ou ton client tape son numero de carte. Souvent integre dans le PSP.</li>
+    <li><strong>Acquiring Bank (banque d'acquisition)</strong> — La banque qui recoit le paiement cote marchand (toi). Tu ne la choisis pas toi-meme, c'est ton PSP qui la gere.</li>
+    <li><strong>Issuing Bank (banque emettrice)</strong> — La banque du client, celle qui a emis sa carte bancaire. C'est elle qui autorise ou refuse le paiement.</li>
+  </ul>
+
+  <h4>Le parcours d'un paiement en ligne</h4>
+  <div class="flow-diagram">
+    <div class="flow-box">Client<br><small>tape sa carte</small></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-box">Gateway<br><small>formulaire paiement</small></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-box">Acquiring Bank<br><small>cote marchand</small></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-box">Issuing Bank<br><small>banque du client</small></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-box">Toi<br><small>argent sur ton compte</small></div>
+  </div>
+
+  <!-- VISUAL COMPONENT 7: SETTLEMENT TIMELINE -->
+  <h4>Le delai de reception des fonds</h4>
+  <div class="settlement-timeline">
+    <div class="settle-phase">
+      <div class="settle-icon">1</div>
+      <div class="settle-label">Paiement</div>
+      <div class="settle-time">Instantane</div>
+    </div>
+    <div class="settle-phase">
+      <div class="settle-icon">2</div>
+      <div class="settle-label">Verification</div>
+      <div class="settle-time">1–5 secondes</div>
+    </div>
+    <div class="settle-phase">
+      <div class="settle-icon">3</div>
+      <div class="settle-label">Processing</div>
+      <div class="settle-time">24–48 heures</div>
+    </div>
+    <div class="settle-phase">
+      <div class="settle-icon">4</div>
+      <div class="settle-label">Sur ton compte</div>
+      <div class="settle-time">J+2 a J+7</div>
+    </div>
+  </div>
+
+  <!-- VISUAL COMPONENT 1: DARK DASHBOARD MOCKUP -->
+  <div class="dashboard">
+    <div class="dash-toolbar">
+      <div class="dash-dot red"></div>
+      <div class="dash-dot yellow"></div>
+      <div class="dash-dot green"></div>
+      <div class="dash-url">dashboard.stripe.com/payments</div>
+    </div>
+    <div class="dash-body">
+      <div class="dash-title">Payment Dashboard — Apercu mensuel</div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-name">Volume mensuel</div>
+          <div class="metric-value">15 420 EUR</div>
+          <div class="metric-desc">Total des transactions</div>
+          <div class="metric-good">+12% vs mois dernier</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-name">Frais Stripe</div>
+          <div class="metric-value">1,75%</div>
+          <div class="metric-desc">Cartes europeennes</div>
+          <div class="metric-good">Tarif standard</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-name">Chargeback rate</div>
+          <div class="metric-value">0,3%</div>
+          <div class="metric-desc">6 disputes / 847 tx</div>
+          <div class="metric-good">Zone safe</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-name">Settlement</div>
+          <div class="metric-value">J+2</div>
+          <div class="metric-desc">Delai de versement</div>
+          <div class="metric-good">Standard Europe</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-name">Devises</div>
+          <div class="metric-value">135+</div>
+          <div class="metric-desc">Devises supportees</div>
+          <div class="metric-good">Couverture mondiale</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-name">Transactions</div>
+          <div class="metric-value">847</div>
+          <div class="metric-desc">Ce mois-ci</div>
+          <div class="metric-good">+8% vs mois dernier</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <div class="label">Pourquoi c'est important</div>
+    <p>Pas de processeur de paiement = pas de revenus. C'est aussi simple que ca. Meme si tu as le meilleur produit du monde, si tu ne peux pas encaisser, tu ne gagnes rien. Et le choix du processeur impacte directement tes marges : la difference entre 1,2% et 3% de frais sur 10 000 euros de ventes, c'est 180 euros de perdus chaque mois.</p>
+  </div>
+
+  <!-- VISUAL COMPONENT 9: COST CALCULATOR -->
+  <div class="calculator">
+    <div class="calc-label">Calcul des frais — Exemple concret</div>
+    <div class="calc-row">
+      <span class="calc-part">Vente 100 EUR</span>
+      <span class="calc-op">x</span>
+      <span class="calc-part">Stripe 1,75%</span>
+      <span class="calc-op">=</span>
+      <span class="calc-result">1,75 EUR de frais</span>
+    </div>
+    <div class="calc-final">Tu recois 98,25 EUR net</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: PROCESSEURS MAINSTREAM -->
+  <!-- ============================================================ -->
+
+  <h2>2. Les processeurs mainstream</h2>
+
+  <p>Ce sont les solutions les plus utilisees. Chacune a ses forces et ses faiblesses. Voici le detail complet.</p>
+
+  <!-- VISUAL COMPONENT 2: FEE COMPARISON BARS -->
+  <div class="fee-bars">
+    <div class="fee-bars-title">Comparaison des frais par transaction (cartes EU)</div>
+    <div class="fee-bar-row">
+      <span class="fee-bar-label">Mollie</span>
+      <div class="fee-bar-track">
+        <div class="fee-bar-fill low" style="width: 41%;">1,2%</div>
+      </div>
+    </div>
+    <div class="fee-bar-row">
+      <span class="fee-bar-label">PayPlug</span>
+      <div class="fee-bar-track">
+        <div class="fee-bar-fill low" style="width: 55%;">1,6%</div>
+      </div>
+    </div>
+    <div class="fee-bar-row">
+      <span class="fee-bar-label">Stripe</span>
+      <div class="fee-bar-track">
+        <div class="fee-bar-fill low" style="width: 60%;">1,75%</div>
+      </div>
+    </div>
+    <div class="fee-bar-row">
+      <span class="fee-bar-label">Square</span>
+      <div class="fee-bar-track">
+        <div class="fee-bar-fill low" style="width: 60%;">1,75%</div>
+      </div>
+    </div>
+    <div class="fee-bar-row">
+      <span class="fee-bar-label">PayPal</span>
+      <div class="fee-bar-track">
+        <div class="fee-bar-fill high" style="width: 100%;">2,9%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRIPE -->
+  <div class="proc-card">
+    <h4>Stripe — Le choix #1 des tech</h4>
+    <p class="proc-tagline">Le plus puissant, le plus flexible, le prefere des developpeurs</p>
+    <ul>
+      <li><strong>Tarifs :</strong> 1,75% pour les cartes europeennes, 3,25% + 0,25 euros pour les cartes hors-Europe, SEPA (virement) a 0,35 euros</li>
+      <li><strong>Exemple concret :</strong> tu vends un produit a 100 euros avec une carte francaise = 1,75 euros de frais. Il te reste 98,25 euros</li>
+      <li><strong>Setup :</strong> facile, compte cree en quelques minutes, paiements actifs sous 48h</li>
+      <li><strong>Points forts :</strong> API tres puissante, 135+ devises supportees, abonnements integres, Stripe Checkout (page de paiement hebergee)</li>
+      <li><strong>Point faible :</strong> strict sur les business "a risque" (dropshipping, supplements, etc.). Peut geler ton compte sans preavis si activite suspecte</li>
+    </ul>
+    <a href="https://stripe.com" target="_blank" rel="noopener" class="proc-link">stripe.com</a>
+  </div>
+
+  <!-- PAYPAL -->
+  <div class="proc-card">
+    <h4>PayPal — Le plus connu au monde</h4>
+    <p class="proc-tagline">Tout le monde connait, tout le monde fait confiance</p>
+    <ul>
+      <li><strong>Tarifs :</strong> 2,9% + 0,35 euros par transaction. Si le client paye depuis un autre pays : +3% de frais supplementaires (soit jusqu'a ~5% au total)</li>
+      <li><strong>Points forts :</strong> reconnaissance de marque enorme, les clients se sentent en securite, setup immediat</li>
+      <li><strong>Points faibles :</strong> retenues de fonds (holds) de 21 a 180 jours pour les nouveaux comptes, politique de litiges tres favorable au client (tu perds presque toujours), frais eleves</li>
+      <li><strong>Conseil :</strong> utilise PayPal en complement d'un autre processeur, pas comme solution unique</li>
+    </ul>
+    <a href="https://www.paypal.com/business" target="_blank" rel="noopener" class="proc-link">paypal.com/business</a>
+  </div>
+
+  <!-- MOLLIE -->
+  <div class="proc-card">
+    <h4>Mollie — Le specialiste Europe</h4>
+    <p class="proc-tagline">Simple, pas cher, ideal pour les PME europeennes</p>
+    <ul>
+      <li><strong>Tarifs :</strong> 1,2% + 0,25 euros (cartes europeennes). Pas de frais mensuels, pas d'engagement</li>
+      <li><strong>Points forts :</strong> setup en quelques minutes, supporte iDEAL (Pays-Bas), Bancontact (Belgique), SEPA, et plein de methodes locales</li>
+      <li><strong>Ideal pour :</strong> les PME qui vendent principalement en Europe</li>
+    </ul>
+    <a href="https://www.mollie.com" target="_blank" rel="noopener" class="proc-link">mollie.com</a>
+  </div>
+
+  <!-- SQUARE -->
+  <div class="proc-card">
+    <h4>Square — POS + online</h4>
+    <p class="proc-tagline">Le meilleur si tu fais de la vente en personne ET en ligne</p>
+    <ul>
+      <li><strong>Tarifs :</strong> 1,75% en personne (lecteur de carte), 2,9% en ligne</li>
+      <li><strong>Points forts :</strong> terminal de paiement physique inclus, bon pour les boutiques, restaurants, marches</li>
+      <li><strong>Point faible :</strong> moins d'options que Stripe pour les business purement en ligne</li>
+    </ul>
+    <a href="https://squareup.com" target="_blank" rel="noopener" class="proc-link">squareup.com</a>
+  </div>
+
+  <!-- ADYEN -->
+  <div class="proc-card">
+    <h4>Adyen — Pour les gros volumes</h4>
+    <p class="proc-tagline">Utilise par Uber, Spotify, eBay — pas pour les debutants</p>
+    <ul>
+      <li><strong>Tarifs :</strong> modele "Interchange++" (le tarif varie selon la carte utilisee). Negociable selon le volume</li>
+      <li><strong>Points forts :</strong> fiabilite extreme, presence mondiale, optimisation des taux d'acceptation</li>
+      <li><strong>Point faible :</strong> reserve aux moyennes et grandes entreprises. Setup complexe</li>
+    </ul>
+    <a href="https://www.adyen.com" target="_blank" rel="noopener" class="proc-link">adyen.com</a>
+  </div>
+
+  <!-- PAYPLUG -->
+  <div class="proc-card">
+    <h4>PayPlug — Le francais</h4>
+    <p class="proc-tagline">Support en francais, fait pour le marche FR</p>
+    <ul>
+      <li><strong>Tarifs :</strong> 1,6% + 0,25 euros par transaction</li>
+      <li><strong>Points forts :</strong> support client en francais, interface simple, bon pour les debutants en France</li>
+      <li><strong>Ideal pour :</strong> les entrepreneurs francais qui veulent un outil simple et local</li>
+    </ul>
+    <a href="https://www.payplug.com" target="_blank" rel="noopener" class="proc-link">payplug.com</a>
+  </div>
+
+  <h3>Tableau comparatif</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Processeur</th>
+          <th>Tarif</th>
+          <th>Setup</th>
+          <th>Ideal pour</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Stripe</td>
+          <td>1,75% EU</td>
+          <td>Facile</td>
+          <td>Tech, SaaS, e-commerce</td>
+        </tr>
+        <tr>
+          <td>PayPal</td>
+          <td>2,9% + 0,35 euros</td>
+          <td>Immediat</td>
+          <td>Confiance client</td>
+        </tr>
+        <tr>
+          <td>Mollie</td>
+          <td>1,2% + 0,25 euros</td>
+          <td>Facile</td>
+          <td>PME Europe</td>
+        </tr>
+        <tr>
+          <td>Square</td>
+          <td>1,75% POS</td>
+          <td>Facile</td>
+          <td>Retail, vente physique</td>
+        </tr>
+        <tr>
+          <td>Adyen</td>
+          <td>Variable</td>
+          <td>Complexe</td>
+          <td>Grandes entreprises</td>
+        </tr>
+        <tr>
+          <td>PayPlug</td>
+          <td>1,6% + 0,25 euros</td>
+          <td>Facile</td>
+          <td>Marche francais</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="summary">
+    <div class="label">A retenir</div>
+    <ul>
+      <li><strong>Tu debutes en e-commerce en Europe ?</strong> Commence par Stripe ou Mollie</li>
+      <li><strong>Tu veux rassurer les clients ?</strong> Ajoute PayPal en option de paiement secondaire</li>
+      <li><strong>Tu as une boutique physique ?</strong> Regarde Square</li>
+      <li><strong>Tu es en France et tu veux du simple ?</strong> PayPlug</li>
+    </ul>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: E-COMMERCE SPECIFIQUES -->
+  <!-- ============================================================ -->
+
+  <h2>3. Processeurs lies aux plateformes e-commerce</h2>
+
+  <p>Certaines plateformes ont leur propre systeme de paiement integre. C'est pratique mais ca t'enferme dans leur ecosysteme.</p>
+
+  <div class="proc-card">
+    <h4>Shopify Payments</h4>
+    <p class="proc-tagline">Le paiement integre de Shopify</p>
+    <ul>
+      <li><strong>Tarifs :</strong> entre 2,4% et 2,9% selon ton plan Shopify (Basic, Shopify, Advanced)</li>
+      <li><strong>Piege :</strong> si tu utilises un autre processeur que Shopify Payments (genre Stripe a cote), Shopify te facture +2% de frais supplementaires par transaction. Ca fait tres mal sur les marges</li>
+      <li><strong>Conseil :</strong> si tu es sur Shopify, utilise Shopify Payments par defaut. C'est Stripe en sous-couche, donc c'est fiable</li>
+    </ul>
+  </div>
+
+  <div class="proc-card">
+    <h4>Amazon Pay</h4>
+    <p class="proc-tagline">Payer avec son compte Amazon</p>
+    <ul>
+      <li><strong>Tarifs :</strong> 2,9% domestique, 3,9% cross-border. Negociable au-dessus de 10 000 euros par mois</li>
+      <li><strong>Avantage :</strong> les clients payent en un clic avec leur compte Amazon (adresse et carte deja enregistrees)</li>
+      <li><strong>Ideal pour :</strong> les sites e-commerce qui veulent reduire les abandons de panier</li>
+    </ul>
+  </div>
+
+  <div class="proc-card">
+    <h4>Klarna / Afterpay (Buy Now, Pay Later)</h4>
+    <p class="proc-tagline">Le paiement fractionne — "Achetez maintenant, payez plus tard"</p>
+    <ul>
+      <li><strong>Impact :</strong> +25 a 30% de conversion en moyenne, panier moyen augmente de +50%</li>
+      <li><strong>Frais marchand :</strong> entre 3% et 6% par transaction (c'est le marchand qui paye, pas le client)</li>
+      <li><strong>Comment ca marche :</strong> le client paye en 3 ou 4 fois sans frais. Toi, tu recois l'integralite du montant immediatement. Klarna/Afterpay gere le risque</li>
+      <li><strong>Conseil :</strong> tres efficace pour les paniers au-dessus de 50 euros. Le surcout en frais est largement compense par l'augmentation des ventes</li>
+    </ul>
+  </div>
+
+  <div class="why">
+    <div class="label">Pourquoi le BNPL est important</div>
+    <p>Le paiement fractionne est devenu un standard attendu par les consommateurs. Si ton concurrent propose "Payez en 3x sans frais" et pas toi, tu perds des ventes. C'est simple. Les frais marchands de 3-6% sont eleves, mais l'augmentation de conversion compense largement.</p>
+  </div>
+
+  <!-- VISUAL COMPONENT 5: PIE CHART — Payment method breakdown -->
+  <div class="pie-chart">
+    <div class="pie-chart-title">Repartition des methodes de paiement en e-commerce (Europe)</div>
+    <div class="pie-visual"></div>
+    <div class="pie-legend">
+      <div class="pie-legend-item">
+        <div class="pie-legend-left">
+          <div class="pie-color-box" style="background: #3B82F6;"></div>
+          <span>Carte bancaire</span>
+        </div>
+        <span class="pie-legend-pct">42%</span>
+      </div>
+      <div class="pie-legend-item">
+        <div class="pie-legend-left">
+          <div class="pie-color-box" style="background: #10B981;"></div>
+          <span>Virement SEPA</span>
+        </div>
+        <span class="pie-legend-pct">26%</span>
+      </div>
+      <div class="pie-legend-item">
+        <div class="pie-legend-left">
+          <div class="pie-color-box" style="background: #F59E0B;"></div>
+          <span>PayPal</span>
+        </div>
+        <span class="pie-legend-pct">14%</span>
+      </div>
+      <div class="pie-legend-item">
+        <div class="pie-legend-left">
+          <div class="pie-color-box" style="background: #8B5CF6;"></div>
+          <span>Crypto</span>
+        </div>
+        <span class="pie-legend-pct">10%</span>
+      </div>
+      <div class="pie-legend-item">
+        <div class="pie-legend-left">
+          <div class="pie-color-box" style="background: #EF4444;"></div>
+          <span>Autres (BNPL, wallet, etc.)</span>
+        </div>
+        <span class="pie-legend-pct">8%</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: PROCESSEURS CRYPTO -->
+  <!-- ============================================================ -->
+
+  <h2>4. Processeurs de paiement crypto</h2>
+
+  <p>Accepter les cryptomonnaies n'est plus de la science-fiction. C'est de plus en plus courant, surtout pour les business en ligne internationaux. Voici les principales solutions.</p>
+
+  <!-- VISUAL COMPONENT 8: CRYPTO VS TRADITIONAL -->
+  <div class="vs-grid">
+    <div class="vs-card">
+      <div class="vs-card-title">Carte bancaire</div>
+      <ul class="vs-list">
+        <li>
+          <span class="vs-label">Frais</span>
+          <span class="vs-value">1–3%</span>
+        </li>
+        <li>
+          <span class="vs-label">Settlement</span>
+          <span class="vs-value">J+2 a J+7</span>
+        </li>
+        <li>
+          <span class="vs-label">Chargebacks</span>
+          <span class="vs-value">Possibles</span>
+        </li>
+        <li>
+          <span class="vs-label">KYC</span>
+          <span class="vs-value">Obligatoire</span>
+        </li>
+        <li>
+          <span class="vs-label">Couverture</span>
+          <span class="vs-value">Mondiale</span>
+        </li>
+      </ul>
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="vs-card">
+      <div class="vs-card-title">Crypto</div>
+      <ul class="vs-list">
+        <li>
+          <span class="vs-label">Frais</span>
+          <span class="vs-value">0–1%</span>
+        </li>
+        <li>
+          <span class="vs-label">Settlement</span>
+          <span class="vs-value">Minutes</span>
+        </li>
+        <li>
+          <span class="vs-label">Chargebacks</span>
+          <span class="vs-value">Irreversible</span>
+        </li>
+        <li>
+          <span class="vs-label">KYC</span>
+          <span class="vs-value">Pseudo-anonyme</span>
+        </li>
+        <li>
+          <span class="vs-label">Couverture</span>
+          <span class="vs-value">Sans frontieres</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="proc-card">
+    <h4>Coinbase Commerce</h4>
+    <p class="proc-tagline">Le plus simple pour accepter la crypto</p>
+    <ul>
+      <li><strong>Frais :</strong> 1% flat (fixe) par transaction</li>
+      <li><strong>Type :</strong> non-custodial (les fonds vont directement dans ton wallet, Coinbase ne les garde pas)</li>
+      <li><strong>Setup :</strong> ~15 minutes, integration Shopify et WooCommerce</li>
+    </ul>
+    <a href="https://commerce.coinbase.com" target="_blank" rel="noopener" class="proc-link">commerce.coinbase.com</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>BitPay</h4>
+    <p class="proc-tagline">Crypto vers euros automatiquement</p>
+    <ul>
+      <li><strong>Frais :</strong> 1 a 2% + 0,25 dollars par transaction</li>
+      <li><strong>Avantage cle :</strong> conversion automatique en monnaie fiat (euros, dollars). Tu recois des euros, pas des cryptos. Zero risque de volatilite</li>
+    </ul>
+    <a href="https://bitpay.com" target="_blank" rel="noopener" class="proc-link">bitpay.com</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>BTCPay Server</h4>
+    <p class="proc-tagline">Gratuit, open-source, pour les puristes</p>
+    <ul>
+      <li><strong>Frais :</strong> 0% — completement gratuit</li>
+      <li><strong>Fonctionnement :</strong> tu heberges toi-meme le serveur (self-hosted). Aucun intermediaire</li>
+      <li><strong>Limite :</strong> Bitcoin uniquement, necessite des competences techniques pour l'installation</li>
+    </ul>
+    <a href="https://btcpayserver.org" target="_blank" rel="noopener" class="proc-link">btcpayserver.org</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>NOWPayments</h4>
+    <p class="proc-tagline">350+ cryptomonnaies acceptees</p>
+    <ul>
+      <li><strong>Frais :</strong> a partir de 0,5%</li>
+      <li><strong>Avantage :</strong> supporte plus de 350 cryptos differentes, pas de KYC obligatoire (verification d'identite)</li>
+      <li><strong>Ideal pour :</strong> les business qui veulent offrir un maximum de choix de paiement crypto</li>
+    </ul>
+    <a href="https://nowpayments.io" target="_blank" rel="noopener" class="proc-link">nowpayments.io</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>Binance Pay</h4>
+    <p class="proc-tagline">0% entre utilisateurs Binance</p>
+    <ul>
+      <li><strong>Frais :</strong> 0% pour les transfers entre comptes Binance</li>
+      <li><strong>Avantage :</strong> zero frais si tes clients ont aussi un compte Binance (ce qui est de plus en plus courant)</li>
+      <li><strong>Limite :</strong> fonctionne surtout dans l'ecosysteme Binance</li>
+    </ul>
+    <a href="https://pay.binance.com" target="_blank" rel="noopener" class="proc-link">pay.binance.com</a>
+  </div>
+
+  <div class="summary">
+    <div class="label">Avantages des paiements crypto</div>
+    <ul>
+      <li><strong>Pas de chargebacks</strong> — une fois le paiement fait, c'est irreversible. Le client ne peut pas contester</li>
+      <li><strong>Settlement rapide</strong> — les fonds sont disponibles en minutes, pas en 2-7 jours</li>
+      <li><strong>International sans friction</strong> — pas de frais de conversion, pas de restrictions geographiques</li>
+      <li><strong>Frais bas</strong> — generalement entre 0% et 1%, bien moins que les cartes bancaires</li>
+    </ul>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: HIGH-RISK MERCHANTS -->
+  <!-- ============================================================ -->
+
+  <h2>5. High-risk merchants</h2>
+
+  <div class="alert">
+    <div class="label">Qu'est-ce qu'un business "high-risk" ?</div>
+    <p>Certaines activites sont considerees "a haut risque" par les banques et processeurs de paiement. Pas parce qu'elles sont illegales, mais parce qu'elles generent plus de litiges, de chargebacks ou de fraude. Exemples typiques : <strong>dropshipping, supplements nutritionnels (nutra), CBD, contenu adulte, jeux d'argent (gambling), services de voyance, forex/trading</strong>.</p>
+    <p>Si ton business entre dans une de ces categories, les processeurs classiques (Stripe, PayPal) vont soit te refuser, soit te fermer le compte apres quelques semaines.</p>
+  </div>
+
+  <!-- VISUAL COMPONENT 3: COMPARISON SIDE-BY-SIDE -->
+  <div class="comparison">
+    <div class="compare-card safe">
+      <div class="compare-header">
+        <span class="compare-badge safe-badge">Low-Risk</span>
+        Business classique
+      </div>
+      <ul class="compare-list">
+        <li>E-commerce classique</li>
+        <li>SaaS / logiciels</li>
+        <li>Services / consulting</li>
+        <li>Coaching / formation</li>
+        <li>Stripe / PayPal OK</li>
+        <li>Frais 1–3%</li>
+        <li>Pas de rolling reserve</li>
+      </ul>
+    </div>
+    <div class="compare-card risky">
+      <div class="compare-header">
+        <span class="compare-badge risky-badge">High-Risk</span>
+        Business a risque
+      </div>
+      <ul class="compare-list">
+        <li>Dropshipping</li>
+        <li>Nutra / supplements</li>
+        <li>CBD / adult / gambling</li>
+        <li>Forex / trading</li>
+        <li>Processeurs specialises</li>
+        <li>Frais 3–8%</li>
+        <li>Rolling reserves 5–15%</li>
+        <li>Backup obligatoire</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="proc-card">
+    <h4>Durango Merchant Services</h4>
+    <p class="proc-tagline">Leader high-risk aux Etats-Unis</p>
+    <ul>
+      <li>Taux d'approbation eleve pour les business high-risk</li>
+      <li>Accepte le dropshipping, nutra, CBD, et autres categories refusees par Stripe</li>
+      <li>Tarifs plus eleves que les processeurs classiques (c'est normal pour le high-risk)</li>
+    </ul>
+    <a href="https://durangomerchantservices.com" target="_blank" rel="noopener" class="proc-link">durangomerchantservices.com</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>CCBill</h4>
+    <p class="proc-tagline">Leader pour l'industrie adulte / dating / cams</p>
+    <ul>
+      <li>Specialise dans le contenu adulte, les sites de rencontres, les plateformes de cam</li>
+      <li>Processeur le plus utilise dans cette industrie depuis plus de 20 ans</li>
+      <li>Gere la facturation recurrente et la conformite specifique a ce secteur</li>
+    </ul>
+    <a href="https://ccbill.com" target="_blank" rel="noopener" class="proc-link">ccbill.com</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>Epoch / Segpay</h4>
+    <p class="proc-tagline">Alternatives specialisees contenu adulte</p>
+    <ul>
+      <li>Memes specialisations que CCBill avec des tarifs parfois plus competitifs</li>
+      <li>Bonne option en processeur de backup</li>
+    </ul>
+  </div>
+
+  <div class="warn">
+    <div class="label">Rolling reserves</div>
+    <p>En high-risk, le processeur va retenir entre 5% et 15% de chaque transaction pendant 90 a 180 jours. C'est une "reserve de securite" au cas ou des chargebacks arrivent plus tard. Ca veut dire que tu ne recois pas 100% de tes ventes tout de suite. Prevois ca dans ta tresorerie.</p>
+  </div>
+
+  <div class="warn">
+    <div class="label">Processeur backup obligatoire</div>
+    <p>Si tu es dans le high-risk, tu <strong>dois</strong> avoir au minimum 2 processeurs de paiement actifs. Si l'un ferme ton compte du jour au lendemain (ca arrive), tu as un backup qui prend le relais immediatement. Sans backup, c'est ton chiffre d'affaires entier qui s'arrete.</p>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: ALTERNATIVES (RECEVOIR DES PAIEMENTS) -->
+  <!-- ============================================================ -->
+
+  <h2>6. Recevoir des paiements (alternatives)</h2>
+
+  <p>Ce ne sont pas des "processeurs de paiement" classiques, mais des outils pour recevoir, envoyer et gerer de l'argent en tant qu'entrepreneur. Tres utiles en complement.</p>
+
+  <div class="proc-card">
+    <h4>Wise Business</h4>
+    <p class="proc-tagline">Multi-devises au taux reel, 9+ IBANs</p>
+    <ul>
+      <li><strong>Frais :</strong> conversion au taux de change reel (le vrai cours du marche, pas celui de ta banque qui prend une marge). Frais de conversion entre 0,3% et 0,6%</li>
+      <li><strong>Avantage cle :</strong> tu obtiens 9+ numeros IBAN dans differentes devises (EUR, GBP, USD, etc.). Tes clients payent comme si tu etais local</li>
+      <li><strong>Ideal pour :</strong> les freelances et entrepreneurs qui recoivent des paiements internationaux</li>
+    </ul>
+    <a href="https://wise.com/business" target="_blank" rel="noopener" class="proc-link">wise.com/business</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>Payoneer</h4>
+    <p class="proc-tagline">Le standard des marketplaces</p>
+    <ul>
+      <li><strong>Frais :</strong> 0 a 3% selon la methode de reception</li>
+      <li><strong>Avantage cle :</strong> connecte directement aux marketplaces (Amazon, Fiverr, Upwork, Airbnb). Recois tes paiements marketplace sans friction</li>
+    </ul>
+    <a href="https://www.payoneer.com" target="_blank" rel="noopener" class="proc-link">payoneer.com</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>Revolut Business</h4>
+    <p class="proc-tagline">Banque en ligne pour entrepreneurs</p>
+    <ul>
+      <li><strong>Tarifs :</strong> plans de 10 a 90 euros par mois selon les fonctionnalites</li>
+      <li><strong>Points forts :</strong> carte business, comptabilite simplifiee, multi-devises, API</li>
+      <li><strong>Ideal pour :</strong> les entrepreneurs qui veulent un compte pro moderne et flexible</li>
+    </ul>
+    <a href="https://www.revolut.com/business" target="_blank" rel="noopener" class="proc-link">revolut.com/business</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>GoCardless</h4>
+    <p class="proc-tagline">Specialiste des prelevements SEPA</p>
+    <ul>
+      <li><strong>Frais :</strong> 0,5% + 0,05 dollars par transaction</li>
+      <li><strong>Avantage cle :</strong> prelevements automatiques SEPA. Parfait pour les abonnements et paiements recurrents en Europe</li>
+      <li><strong>Ideal pour :</strong> les business avec des abonnements mensuels</li>
+    </ul>
+    <a href="https://gocardless.com" target="_blank" rel="noopener" class="proc-link">gocardless.com</a>
+  </div>
+
+  <div class="proc-card">
+    <h4>Mercury</h4>
+    <p class="proc-tagline">Compte bancaire US pour non-residents</p>
+    <ul>
+      <li><strong>Avantage cle :</strong> ouvrir un compte bancaire americain sans etre resident aux USA. Tres utile si tu as une LLC ou une C-Corp</li>
+      <li><strong>Ideal pour :</strong> les entrepreneurs hors-US qui ont une structure juridique americaine</li>
+    </ul>
+    <a href="https://mercury.com" target="_blank" rel="noopener" class="proc-link">mercury.com</a>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7: CHARGEBACKS & GELS DE FONDS -->
+  <!-- ============================================================ -->
+
+  <h2>7. Chargebacks et gels de fonds</h2>
+
+  <h3>C'est quoi un chargeback ?</h3>
+
+  <div class="analogy">
+    <div class="label">Analogie</div>
+    <p>Imagine que tu vends un t-shirt en ligne. Le client recoit le t-shirt mais appelle sa banque et dit "je n'ai jamais fait cet achat" ou "le produit ne correspond pas". La banque reprend l'argent de ton compte et te le donne au client. C'est un chargeback. Et toi, tu perds l'argent ET le produit.</p>
+  </div>
+
+  <p>Les chargebacks sont un des plus gros problemes pour les entrepreneurs en ligne. En 2026, on estime plus de <strong>337 millions de disputes</strong> dans le monde. Et c'est presque toujours le marchand qui perd.</p>
+
+  <!-- VISUAL COMPONENT 6: CHARGEBACK RISK METER -->
+  <div class="risk-meter">
+    <div class="risk-meter-title">Chargeback Rate — Seuils critiques</div>
+    <div class="risk-bar">
+      <div class="risk-zone safe">&lt; 1% Safe</div>
+      <div class="risk-zone warning">1–2% Surveillance</div>
+      <div class="risk-zone danger">&gt; 2% Fermeture</div>
+    </div>
+    <div class="risk-labels">
+      <span>0%</span>
+      <span>1%</span>
+      <span>2%</span>
+      <span>3%+</span>
+    </div>
+    <div class="risk-indicator">
+      <div class="risk-indicator-item">
+        <strong>Ton objectif</strong>
+        Rester sous 0,5%
+      </div>
+      <div class="risk-indicator-item">
+        <strong>Visa/MC limite</strong>
+        1% maximum
+      </div>
+      <div class="risk-indicator-item">
+        <strong>MATCH list</strong>
+        Au-dessus de 2%
+      </div>
+    </div>
+  </div>
+
+  <h4>Les seuils a connaitre</h4>
+  <ul>
+    <li><strong>Moins de 1% de chargebacks</strong> — tout va bien, ton compte est en bonne sante</li>
+    <li><strong>Entre 1% et 2%</strong> — zone de surveillance. Ton processeur te contacte pour comprendre</li>
+    <li><strong>Au-dessus de 2%</strong> — ton compte sera probablement ferme. Et tu seras mis sur une "liste noire" (MATCH list), rendant difficile l'ouverture d'un compte chez un autre processeur</li>
+  </ul>
+
+  <h4>Comment eviter les chargebacks</h4>
+  <ul>
+    <li><strong>Descripteur de facturation clair</strong> — Sur le releve bancaire du client, il doit voir le nom de ta boutique, pas un code incomprehensible. Configure ca dans ton processeur</li>
+    <li><strong>Numeros de suivi</strong> — Pour les produits physiques, toujours fournir un tracking. C'est ta preuve de livraison</li>
+    <li><strong>Service client reactif</strong> — Un client qui n'arrive pas a te joindre va directement appeler sa banque. Reponds vite, rembourse vite si necessaire</li>
+    <li><strong>Politique de remboursement visible</strong> — Affiche-la clairement sur ton site. Un client qui sait qu'il peut se faire rembourser ne fera pas de chargeback</li>
+    <li><strong>Emails de confirmation</strong> — Envoie un recapitulatif de commande et des mises a jour de livraison. Le client se souvient de l'achat</li>
+  </ul>
+
+  <!-- VISUAL COMPONENT 10: TIPS BOX -->
+  <div class="tips">
+    <div class="label">Pro Tips — Reduire les chargebacks</div>
+    <ul>
+      <li><strong>Reponds aux emails clients en moins de 24h.</strong> La plupart des chargebacks viennent de clients frustres qui n'arrivent pas a te joindre.</li>
+      <li><strong>Rembourse proactivement</strong> plutot que de subir un chargeback. Un remboursement te coute 0 EUR de frais. Un chargeback te coute 15 a 25 EUR de penalite + le montant rembourse.</li>
+      <li><strong>Utilise des outils de prevention</strong> comme Stripe Radar, Signifyd ou Kount. Ils bloquent les transactions suspectes avant qu'elles passent.</li>
+      <li><strong>Negocie tes tarifs</strong> apres 6 mois d'historique propre (taux de chargeback sous 0,5%). Contacte ton account manager — ca marche presque a chaque fois.</li>
+    </ul>
+  </div>
+
+  <h3>Les gels de fonds</h3>
+
+  <div class="alert">
+    <div class="label">Gel de fonds — Ca peut arriver a n'importe qui</div>
+    <p>Ton processeur de paiement peut geler (bloquer) tes fonds a tout moment. Ca veut dire que l'argent de tes ventes est sur leur compte mais tu ne peux pas le retirer. Ca peut durer des jours, des semaines, ou meme des mois.</p>
+  </div>
+
+  <h4>Les causes les plus frequentes</h4>
+  <ul>
+    <li><strong>KYC incomplet</strong> — Tu n'as pas fourni tous les documents demandes (carte d'identite, justificatif de domicile, etc.)</li>
+    <li><strong>Spike de volume</strong> — Tu passais de 500 euros par mois a 15 000 euros en une semaine ? Le systeme alerte automatiquement</li>
+    <li><strong>Taux de chargebacks eleve</strong> — Trop de contestations de clients</li>
+    <li><strong>Activite "suspecte"</strong> — Changement soudain de type de produit, transactions d'un pays a risque, etc.</li>
+  </ul>
+
+  <h4>Comment prevenir les gels</h4>
+  <ul>
+    <li><strong>Fais ton KYC complet des le debut</strong> — Fournis tous les documents demandes, meme les "optionnels"</li>
+    <li><strong>Augmente tes volumes progressivement</strong> — Pas de x30 du jour au lendemain</li>
+    <li><strong>Garde ton taux de chargeback sous 1%</strong></li>
+    <li><strong>Diversifie tes processeurs</strong> — Ne mets jamais 100% de tes revenus sur un seul processeur</li>
+  </ul>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 8: COMMENT CHOISIR SON PROCESSEUR -->
+  <!-- ============================================================ -->
+
+  <h2>8. Comment choisir son processeur</h2>
+
+  <p>Voici la methode en 6 etapes pour faire le bon choix.</p>
+
+  <!-- VISUAL COMPONENT 4: DECISION FLOWCHART -->
+  <div class="flowchart">
+    <div class="fc-step start">Ton business</div>
+    <div class="fc-arrow">&darr;</div>
+    <div class="fc-step decision">High-risk ?</div>
+    <div class="fc-arrow">&darr;</div>
+    <div class="fc-branch-labels">
+      <div class="fc-branch-label">OUI</div>
+      <div class="fc-branch-label">NON</div>
+    </div>
+    <div class="fc-branch">
+      <div class="fc-step yes">Durango / CCBill</div>
+      <div class="fc-step no">Etape suivante</div>
+    </div>
+    <div class="fc-arrow">&darr;</div>
+    <div class="fc-step decision">Volume &gt; 50K EUR/mois ?</div>
+    <div class="fc-arrow">&darr;</div>
+    <div class="fc-branch-labels">
+      <div class="fc-branch-label">OUI</div>
+      <div class="fc-branch-label">NON</div>
+    </div>
+    <div class="fc-branch">
+      <div class="fc-step yes">Adyen (negocie)</div>
+      <div class="fc-step no">Solutions simples</div>
+    </div>
+    <div class="fc-arrow">&darr;</div>
+    <div class="fc-step final">Stripe + Mollie (combo ideal)</div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <strong>Identifier ton type de business</strong>
+      <p>Es-tu low-risk (e-commerce classique, SaaS, services) ou high-risk (dropshipping, nutra, CBD, adult) ? Ca determine quels processeurs t'accepteront.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <strong>Calculer ton volume mensuel</strong>
+      <p>Moins de 10 000 euros/mois : les solutions simples (Stripe, Mollie, PayPlug) suffisent. Au-dessus de 50 000 euros/mois : tu peux negocier des tarifs et regarder Adyen.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <strong>Comparer les tarifs REELS</strong>
+      <p>Ne regarde pas juste le pourcentage affiche. Additionne : le % par transaction + les frais fixes + les frais mensuels + les frais de conversion + les frais de retrait. Le total peut surprendre.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <strong>Verifier les pays supportes</strong>
+      <p>Ton processeur accepte-t-il les paiements depuis les pays ou sont tes clients ? Et toi, peux-tu ouvrir un compte depuis ton pays de residence ?</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <strong>Toujours avoir un processeur backup</strong>
+      <p>Si ton processeur principal gele ton compte ou te ferme, tu dois pouvoir basculer en quelques heures. Pas en quelques semaines.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">6</div>
+    <div class="step-content">
+      <strong>Negocier apres 6 mois d'historique propre</strong>
+      <p>Apres 6 mois de transactions regulieres avec un taux de chargeback bas, contacte ton processeur pour negocier des tarifs reduits. Ca marche presque a chaque fois.</p>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 9: KYC ET PCI DSS -->
+  <!-- ============================================================ -->
+
+  <h2>9. KYC et securite (PCI DSS)</h2>
+
+  <h3>KYC : les documents a preparer</h3>
+
+  <div class="analogy">
+    <div class="label">Analogie</div>
+    <p>Le KYC (Know Your Customer), c'est comme le controle d'identite a l'aeroport. Avant de te laisser encaisser de l'argent, le processeur veut savoir qui tu es. C'est obligatoire et legal. Plus tu fournis vite et completement les documents, plus vite tu peux encaisser.</p>
+  </div>
+
+  <h4>Documents generalement demandes</h4>
+  <ul>
+    <li><strong>Piece d'identite</strong> — Passeport ou carte d'identite du gerant/associe</li>
+    <li><strong>Justificatif de domicile</strong> — Facture d'electricite, eau, ou internet de moins de 3 mois</li>
+    <li><strong>Enregistrement de l'entreprise</strong> — Kbis (France), extrait du registre commercial, ou equivalent dans ton pays</li>
+    <li><strong>Releve bancaire</strong> — Pour prouver que le compte bancaire de destination est bien au nom de l'entreprise</li>
+    <li><strong>Description de l'activite</strong> — Certains processeurs demandent un descriptif de ce que tu vends et comment</li>
+  </ul>
+
+  <h3>PCI DSS : la securite des cartes</h3>
+
+  <p>Le PCI DSS (Payment Card Industry Data Security Standard) est un ensemble de regles de securite pour proteger les donnees de cartes bancaires. La version actuelle est la <strong>4.0.1</strong>.</p>
+
+  <div class="why">
+    <div class="label">Ce que tu dois retenir</div>
+    <p>Tu n'as PAS besoin de devenir expert en PCI DSS. La solution la plus simple : utilise les <strong>pages de paiement hebergees</strong> de ton processeur (comme Stripe Checkout ou Mollie Components). Le client tape sa carte sur la page du processeur, pas sur ton site. Resultat : tu es automatiquement conforme PCI, sans rien faire de technique.</p>
+  </div>
+
+  <div class="warn">
+    <div class="label">Ne fais jamais ca</div>
+    <p>Ne stocke JAMAIS les numeros de carte bancaire de tes clients sur ton propre serveur ou dans un fichier Excel. C'est illegal, dangereux, et passible de lourdes amendes. Laisse ton processeur gerer la securite des cartes.</p>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ============================================================ -->
+  <!-- SECTION 10: LIENS D'INSCRIPTION -->
+  <!-- ============================================================ -->
+
+  <h2>10. Liens d'inscription directs</h2>
+
+  <p>Tous les liens vers les sites officiels, classes par categorie. Clique, cree ton compte, c'est parti.</p>
+
+  <h4>Processeurs mainstream</h4>
+  <div class="links-grid">
+    <a href="https://stripe.com" target="_blank" rel="noopener" class="link-item">
+      Stripe
+      <small>stripe.com</small>
+    </a>
+    <a href="https://www.paypal.com/business" target="_blank" rel="noopener" class="link-item">
+      PayPal Business
+      <small>paypal.com/business</small>
+    </a>
+    <a href="https://www.mollie.com" target="_blank" rel="noopener" class="link-item">
+      Mollie
+      <small>mollie.com</small>
+    </a>
+    <a href="https://squareup.com" target="_blank" rel="noopener" class="link-item">
+      Square
+      <small>squareup.com</small>
+    </a>
+    <a href="https://www.adyen.com" target="_blank" rel="noopener" class="link-item">
+      Adyen
+      <small>adyen.com</small>
+    </a>
+    <a href="https://www.payplug.com" target="_blank" rel="noopener" class="link-item">
+      PayPlug
+      <small>payplug.com</small>
+    </a>
+  </div>
+
+  <h4>Crypto</h4>
+  <div class="links-grid">
+    <a href="https://commerce.coinbase.com" target="_blank" rel="noopener" class="link-item">
+      Coinbase Commerce
+      <small>commerce.coinbase.com</small>
+    </a>
+    <a href="https://bitpay.com" target="_blank" rel="noopener" class="link-item">
+      BitPay
+      <small>bitpay.com</small>
+    </a>
+    <a href="https://btcpayserver.org" target="_blank" rel="noopener" class="link-item">
+      BTCPay Server
+      <small>btcpayserver.org</small>
+    </a>
+    <a href="https://nowpayments.io" target="_blank" rel="noopener" class="link-item">
+      NOWPayments
+      <small>nowpayments.io</small>
+    </a>
+    <a href="https://pay.binance.com" target="_blank" rel="noopener" class="link-item">
+      Binance Pay
+      <small>pay.binance.com</small>
+    </a>
+  </div>
+
+  <h4>High-risk</h4>
+  <div class="links-grid">
+    <a href="https://durangomerchantservices.com" target="_blank" rel="noopener" class="link-item">
+      Durango Merchant Services
+      <small>durangomerchantservices.com</small>
+    </a>
+    <a href="https://ccbill.com" target="_blank" rel="noopener" class="link-item">
+      CCBill
+      <small>ccbill.com</small>
+    </a>
+  </div>
+
+  <h4>Comptes business et multi-devises</h4>
+  <div class="links-grid">
+    <a href="https://wise.com/business" target="_blank" rel="noopener" class="link-item">
+      Wise Business
+      <small>wise.com/business</small>
+    </a>
+    <a href="https://www.payoneer.com" target="_blank" rel="noopener" class="link-item">
+      Payoneer
+      <small>payoneer.com</small>
+    </a>
+    <a href="https://www.revolut.com/business" target="_blank" rel="noopener" class="link-item">
+      Revolut Business
+      <small>revolut.com/business</small>
+    </a>
+    <a href="https://gocardless.com" target="_blank" rel="noopener" class="link-item">
+      GoCardless
+      <small>gocardless.com</small>
+    </a>
+    <a href="https://mercury.com" target="_blank" rel="noopener" class="link-item">
+      Mercury
+      <small>mercury.com</small>
+    </a>
+  </div>
+
+  <div class="summary">
+    <div class="label">Resume du module</div>
+    <ul>
+      <li>Un processeur de paiement est indispensable pour encaisser en ligne</li>
+      <li>Pour debuter en Europe : <strong>Stripe</strong> ou <strong>Mollie</strong> + PayPal en option</li>
+      <li>Toujours avoir un <strong>processeur backup</strong></li>
+      <li>Surveiller ton <strong>taux de chargeback</strong> (objectif : moins de 1%)</li>
+      <li>Faire ton <strong>KYC complet des le premier jour</strong></li>
+      <li>Utiliser les <strong>pages de paiement hebergees</strong> pour la securite PCI</li>
+      <li>Apres 6 mois, <strong>negocier tes tarifs</strong></li>
+    </ul>
+  </div>
+
+  <!-- NAV -->
+  <nav style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="fisc-01-residences.html" style="color:#3B82F6;font-weight:700;font-size:0.95rem;text-decoration:none;">&larr; Module 1</a>
+    <a href="fisc-index.html" style="color:#3B82F6;font-weight:700;font-size:0.95rem;text-decoration:none;">Retour a l'index</a>
+  </nav>
+
+</main>
+
+</body>
+</html>

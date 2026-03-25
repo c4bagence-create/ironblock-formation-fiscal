@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 — E-Residences & Optimisation Fiscale</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #FAFBFC;
+      --text: #1A1A2E;
+      --green: #10B981;
+      --green-dark: #059669;
+      --orange: #FF6B35;
+      --yellow: #FFD166;
+      --card-bg: #FFFFFF;
+      --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+
+      --analogy-bg: #ECFDF5;
+      --why-bg: #ECFDF5;
+      --summary-bg: #FFF8E1;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 20px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    /* ============================
+       HEADER
+    ============================ */
+    .module-header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid #E5E7EB;
+      margin-bottom: 3rem;
+    }
+
+    .module-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .module-header h1 {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .module-header .subtitle {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: #6B7280;
+    }
+
+    /* ============================
+       HERO STATS BAR
+    ============================ */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .hero-stat {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+    .hero-stat-value {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .hero-stat-value.red { color: #EF4444; }
+    .hero-stat-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #9CA3AF;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.15rem;
+    }
+
+    /* ============================
+       SECTION SPACING
+    ============================ */
+    .section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+      font-weight: 800;
+      margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid var(--green);
+      display: inline-block;
+    }
+
+    /* ============================
+       TEXT HELPERS
+    ============================ */
+    p {
+      margin-bottom: 0;
+    }
+
+    .text-block {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #374151;
+      margin-bottom: 1.5rem;
+    }
+
+    .text-block strong {
+      color: var(--text);
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 2px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    a:hover {
+      opacity: 0.7;
+    }
+
+    h3.sub-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ============================
+       ANALOGY BOX
+    ============================ */
+    .analogy {
+      background: var(--analogy-bg);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--green);
+    }
+
+    .analogy .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .analogy p {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ============================
+       WHY BOX
+    ============================ */
+    .why {
+      background: var(--why-bg);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--green-dark);
+    }
+
+    .why .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #059669;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .why p, .why ul {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .why ul {
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .why ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ============================
+       SUMMARY BOX
+    ============================ */
+    .summary {
+      background: var(--summary-bg);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--yellow);
+    }
+
+    .summary .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #B45309;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary p, .summary ul {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .summary ul {
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .summary ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ============================
+       ALERT BOX
+    ============================ */
+    .alert {
+      background: #FEF2F2;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid #EF4444;
+      margin-bottom: 2rem;
+    }
+
+    .alert .label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      color: #DC2626;
+    }
+
+    .alert p {
+      font-size: 0.9rem;
+      color: #6B7280;
+      line-height: 1.6;
+    }
+
+    /* ============================
+       WARN BOX
+    ============================ */
+    .warn {
+      background: #FFF7ED;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid var(--orange);
+      margin-bottom: 2rem;
+    }
+
+    .warn .label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      color: var(--orange);
+    }
+
+    .warn p, .warn ul {
+      font-size: 0.9rem;
+      color: #6B7280;
+      line-height: 1.6;
+    }
+
+    .warn ul {
+      padding-left: 1.25rem;
+      margin-top: 0.35rem;
+    }
+
+    .warn ul li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* ============================
+       STEPS — NUMBERED CARDS
+    ============================ */
+    .steps-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6B7280;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: #6B7280;
+      line-height: 1.6;
+    }
+
+    /* ============================
+       COMPARISON TABLE
+    ============================ */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-bottom: 2rem;
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card-bg);
+      font-size: 0.85rem;
+    }
+
+    thead {
+      background: var(--green);
+      color: #fff;
+    }
+
+    th {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #F9FAFB;
+    }
+
+    /* ============================
+       LINKS LIST
+    ============================ */
+    .links-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 2rem;
+    }
+
+    .links-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid #F3F4F6;
+      font-size: 0.95rem;
+    }
+
+    .links-list li:last-child {
+      border-bottom: none;
+    }
+
+    .links-list .link-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9CA3AF;
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+
+    /* ============================
+       1. COUNTRY CARDS GRID
+    ============================ */
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .country-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 1.25rem;
+      border: 2px solid transparent;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.15s;
+    }
+    .country-card:hover { transform: translateY(-2px); }
+    .country-card.gold { border-color: #F59E0B; }
+    .country-card.green-b { border-color: #22C55E; }
+    .country-card.blue { border-color: #3B82F6; }
+    .country-card.teal { border-color: #14B8A6; }
+    .country-card.orange-b { border-color: #F97316; }
+    .country-card.purple { border-color: #8B5CF6; }
+    .country-flag { font-size: 2.5rem; margin-bottom: 0.35rem; }
+    .country-name { font-weight: 800; font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .country-rate { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.15rem; }
+    .country-rate.gold { color: #F59E0B; }
+    .country-rate.green-t { color: #22C55E; }
+    .country-rate.blue-t { color: #3B82F6; }
+    .country-rate.teal-t { color: #14B8A6; }
+    .country-rate.orange-t { color: #F97316; }
+    .country-rate.purple-t { color: #8B5CF6; }
+    .country-tagline { font-size: 0.75rem; color: #6B7280; font-weight: 600; }
+
+    /* ============================
+       2. TAX RATE COMPARISON BARS
+    ============================ */
+    .tax-bars { margin: 2rem 0; }
+    .tax-bar-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      gap: 0.75rem;
+    }
+    .tax-bar-label { width: 120px; font-weight: 700; font-size: 0.85rem; text-align: right; flex-shrink: 0; }
+    .tax-bar-track { flex: 1; height: 28px; background: #F3F4F6; border-radius: 8px; overflow: hidden; position: relative; }
+    .tax-bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; padding-left: 0.75rem; font-size: 0.75rem; font-weight: 800; color: #fff; transition: width 0.6s ease; min-width: 36px; }
+
+    /* ============================
+       3. EXIT TAX FLOWCHART
+    ============================ */
+    .flowchart { display: flex; flex-direction: column; align-items: center; gap: 0; margin-bottom: 2rem; }
+    .fc-step { background: var(--card-bg); border-radius: 14px; padding: 1rem 1.5rem; text-align: center; box-shadow: var(--card-shadow); width: 100%; max-width: 420px; font-size: 0.95rem; font-weight: 600; }
+    .fc-step.start { background: var(--green); color: #fff; }
+    .fc-step.decision { background: #FFF7ED; border: 2px solid #FF6B35; font-weight: 700; }
+    .fc-step.yes { background: #DCFCE7; border: 2px solid #22C55E; }
+    .fc-step.no { background: #FEF2F2; border: 2px solid #FECACA; }
+    .fc-step.end { background: #F0FDF4; border: 2px solid #10B981; }
+    .fc-arrow { font-size: 1.5rem; color: #D1D5DB; padding: 0.3rem 0; }
+    .fc-branch { display: flex; gap: 0.75rem; width: 100%; max-width: 420px; }
+    .fc-branch .fc-step { flex: 1; font-size: 0.85rem; }
+    .fc-branch-labels { display: flex; gap: 0.75rem; width: 100%; max-width: 420px; }
+    .fc-branch-labels span { flex: 1; text-align: center; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .fc-branch-labels span.yes-label { color: #22C55E; }
+    .fc-branch-labels span.no-label { color: #EF4444; }
+
+    /* ============================
+       4. DARK DASHBOARD MOCKUP
+    ============================ */
+    .dashboard { background: #1A1A2E; border-radius: 16px; overflow: hidden; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .dash-toolbar { padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dash-dot.red { background: #EF4444; }
+    .dash-dot.yellow { background: #FBBF24; }
+    .dash-dot.green { background: #22C55E; }
+    .dash-url { flex: 1; text-align: center; color: #6B7280; font-size: 0.75rem; font-family: monospace; }
+    .dash-body { padding: 1.5rem; }
+    .dash-title { color: #fff; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .metric-card { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.08); }
+    .metric-name { font-size: 0.7rem; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+    .metric-value { font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 0.25rem; }
+    .metric-value.red { color: #EF4444; }
+    .metric-value.green { color: #22C55E; }
+    .metric-value.blue { color: #60A5FA; }
+    .metric-value.amber { color: #FBBF24; }
+    .metric-desc { font-size: 0.7rem; color: #6B7280; }
+
+    /* ============================
+       5. COMPARISON SIDE-BY-SIDE
+    ============================ */
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    .compare-card { border-radius: 16px; padding: 1.5rem; }
+    .compare-card.bad { background: #FEF2F2; border: 2px solid #FECACA; }
+    .compare-card.good { background: #DCFCE7; border: 2px solid #22C55E; }
+    .compare-header { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .compare-header .icon { font-size: 1.2rem; margin-right: 0.25rem; }
+    .compare-list { font-size: 0.85rem; color: #6B7280; line-height: 1.8; list-style: none; padding: 0; }
+    .compare-list li { padding-left: 1.2rem; position: relative; }
+    .compare-list li::before { position: absolute; left: 0; font-weight: 800; }
+    .compare-card.bad .compare-list li::before { content: "\2717"; color: #EF4444; }
+    .compare-card.good .compare-list li::before { content: "\2713"; color: #22C55E; }
+
+    /* ============================
+       6. CBI PASSPORT CARDS
+    ============================ */
+    .passport-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 2rem; }
+    .passport-card { background: var(--card-bg); border-radius: 14px; padding: 1.25rem; box-shadow: var(--card-shadow); border: 2px solid transparent; text-align: center; transition: transform 0.15s; position: relative; overflow: hidden; }
+    .passport-card:hover { transform: translateY(-2px); }
+    .passport-card.best { border-color: #22C55E; background: #F0FDF4; }
+    .passport-tag { position: absolute; top: 0; right: 0; background: #22C55E; color: #fff; font-size: 0.6rem; font-weight: 800; padding: 0.25rem 0.5rem; border-radius: 0 12px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .passport-tag.fast { background: #3B82F6; }
+    .passport-tag.usa { background: #F97316; }
+    .passport-flag { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .passport-name { font-weight: 800; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .passport-price { font-size: 1.3rem; font-weight: 800; color: var(--green); margin-bottom: 0.25rem; }
+    .passport-detail { font-size: 0.75rem; color: #6B7280; margin-bottom: 0.15rem; }
+
+    /* ============================
+       7. STRUCTURE COMPARISON GRID
+    ============================ */
+    .struct-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 2rem; }
+    .struct-card { background: var(--card-bg); border-radius: 14px; padding: 1.25rem 1rem; box-shadow: var(--card-shadow); text-align: center; transition: transform 0.15s; }
+    .struct-card:hover { transform: translateY(-2px); }
+    .struct-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .struct-name { font-weight: 800; font-size: 0.85rem; color: var(--green); margin-bottom: 0.15rem; }
+    .struct-country { font-size: 0.75rem; color: #9CA3AF; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .struct-cost { font-weight: 800; font-size: 1rem; margin-bottom: 0.35rem; }
+    .struct-desc { font-size: 0.8rem; color: #6B7280; }
+
+    /* ============================
+       8. PROCESS TIMELINE BAR
+    ============================ */
+    .process-timeline { background: var(--card-bg); border-radius: 16px; box-shadow: var(--card-shadow); padding: 1.75rem; margin-bottom: 2rem; }
+    .process-timeline .pt-title { font-size: 0.8rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .timeline-bar { display: flex; height: 48px; border-radius: 10px; overflow: hidden; margin-bottom: 1rem; }
+    .timeline-phase { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: #fff; }
+    .timeline-phase.p1 { background: #3B82F6; flex: 2; }
+    .timeline-phase.p2 { background: #F97316; flex: 2; }
+    .timeline-phase.p3 { background: #22C55E; flex: 3; }
+    .timeline-phase.p4 { background: #14B8A6; flex: 2; }
+    .timeline-phase.p5 { background: #8B5CF6; flex: 1; }
+    .timeline-labels { display: flex; margin-bottom: 0.5rem; }
+    .timeline-labels span { font-size: 0.7rem; font-weight: 700; color: #6B7280; text-align: center; }
+    .timeline-labels span.l1 { flex: 2; }
+    .timeline-labels span.l2 { flex: 2; }
+    .timeline-labels span.l3 { flex: 3; }
+    .timeline-labels span.l4 { flex: 2; }
+    .timeline-labels span.l5 { flex: 1; }
+
+    /* ============================
+       9. TIPS BOX
+    ============================ */
+    .tips { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border-radius: 16px; padding: 1.75rem; margin-bottom: 2rem; border: 2px solid #A7F3D0; }
+    .tips .label { font-size: 0.85rem; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .tips p, .tips ul { font-size: 0.95rem; line-height: 1.7; color: #065F46; }
+    .tips ul { padding-left: 1.25rem; margin-top: 0.5rem; }
+    .tips ul li { margin-bottom: 0.35rem; }
+
+    /* ============================
+       10. E-RESIDENCE CARDS
+    ============================ */
+    .eresidence-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .eres-card { background: #fff; border-radius: 16px; padding: 1.5rem; box-shadow: var(--card-shadow); border-top: 4px solid var(--green); }
+    .eres-card.blue-top { border-top-color: #3B82F6; }
+    .eres-card.green-top { border-top-color: #22C55E; }
+    .eres-card.orange-top { border-top-color: #F97316; }
+    .eres-card.purple-top { border-top-color: #8B5CF6; }
+    .eres-card .eres-flag { font-size: 2rem; margin-bottom: 0.5rem; }
+    .eres-card .eres-name { font-weight: 800; font-size: 1.1rem; margin-bottom: 0.25rem; }
+    .eres-card .eres-price { font-weight: 800; color: var(--green); font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .eres-card.blue-top .eres-price { color: #3B82F6; }
+    .eres-card.green-top .eres-price { color: #22C55E; }
+    .eres-card.orange-top .eres-price { color: #F97316; }
+    .eres-card.purple-top .eres-price { color: #8B5CF6; }
+    .eres-card .eres-detail { font-size: 0.85rem; color: #6B7280; line-height: 1.5; }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.25rem 1rem 2.5rem;
+      }
+
+      .module-header {
+        padding: 2rem 0 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section {
+        margin-bottom: 3rem;
+      }
+
+      .analogy, .why, .summary {
+        padding: 1.25rem 1.25rem;
+        border-radius: 12px;
+      }
+
+      .alert, .warn {
+        padding: 1rem 1.15rem;
+        border-radius: 12px;
+      }
+
+      .step-card {
+        padding: 1rem 1.15rem;
+        gap: 0.75rem;
+      }
+
+      .step-num {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+      }
+
+      table {
+        font-size: 0.78rem;
+      }
+
+      th, td {
+        padding: 0.6rem 0.65rem;
+      }
+
+      /* Grids collapse */
+      .country-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .passport-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .struct-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .eresidence-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .fc-branch {
+        flex-direction: column;
+      }
+
+      .fc-branch-labels {
+        flex-direction: column;
+      }
+
+      .tax-bar-label {
+        width: 80px;
+        font-size: 0.75rem;
+      }
+
+      .timeline-phase {
+        font-size: 0.6rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style>html:not(._auth) body>*:not(script):not(noscript):not(style){display:none!important;}*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}</style><noscript><meta http-equiv="refresh" content="0;url=index.html"></noscript><meta name="robots" content="noindex,nofollow"></head>
+<body>
+<script>(function(){var a=localStorage.getItem("_fsc"),t=localStorage.getItem("_fsc_t"),v=a==="g5h8j2n4"&&t&&(Date.now()-parseInt(t))<86400000;if(!v){localStorage.removeItem("_fsc");localStorage.removeItem("_fsc_t");window.location.replace("index.html");return;}document.documentElement.classList.add("_auth");document.addEventListener("contextmenu",function(e){e.preventDefault();});document.addEventListener("keydown",function(e){if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&(e.key==="I"||e.key==="J"||e.key==="C"))||(e.ctrlKey&&(e.key==="u"||e.key==="U"||e.key==="s"||e.key==="S"||e.key==="p"||e.key==="P"))){e.preventDefault();return false;}});document.addEventListener("copy",function(e){e.preventDefault();});document.addEventListener("selectstart",function(e){e.preventDefault();});document.addEventListener("dragstart",function(e){e.preventDefault();});}());</script>
+
+<main class="container">
+
+  <!-- ============================
+       HEADER
+  ============================ -->
+  <header class="module-header">
+    <span class="module-badge">MODULE 1</span>
+    <h1>E-Residences & Optimisation Fiscale</h1>
+    <p class="subtitle">Residences fiscales, e-residences, passeports, structures juridiques</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value red">45%</div>
+        <div class="hero-stat-label">Impot max France</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">0%</div>
+        <div class="hero-stat-label">Dubai / Paraguay</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">130+</div>
+        <div class="hero-stat-label">Conventions fiscales</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">100K$</div>
+        <div class="hero-stat-label">CBI des 100K$</div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ============================
+       SECTION 1: RESIDENCE FISCALE
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">1. C'est quoi une residence fiscale ?</h2>
+
+    <p class="text-block">
+      Ta <strong>residence fiscale</strong>, c'est le pays ou tu paies tes impots. C'est pas forcement le pays ou tu vis, ou tu as ton passeport, ou tu es ne. C'est le pays qui considere que tu lui dois de l'argent sur tes revenus.
+    </p>
+
+    <p class="text-block">
+      Chaque pays a ses propres criteres pour te considerer comme resident fiscal. Et c'est la ou ca se complique : tu peux etre resident fiscal de <strong>plusieurs pays en meme temps</strong> si tu ne fais pas attention.
+    </p>
+
+    <div class="analogy">
+      <div class="label">Analogie</div>
+      <p>Imagine que tu as un appartement dans 2 villes. Tu dors parfois a Paris, parfois a Lyon. Chaque mairie veut te faire payer la taxe d'habitation. La residence fiscale, c'est pareil : chaque pays ou tu passes du temps veut sa part. A toi de clarifier ou tu "habites" officiellement pour eviter de payer 2 fois.</p>
+    </div>
+
+    <div class="why">
+      <div class="label">Pourquoi c'est important</div>
+      <p>Si tu ne definis pas clairement ta residence fiscale :</p>
+      <ul>
+        <li>Tu risques la <strong>double imposition</strong> (payer des impots dans 2 pays)</li>
+        <li>Tu risques un <strong>redressement fiscal</strong> (le fisc francais te rattrape)</li>
+        <li>Tu ne peux pas optimiser legalement tes impots</li>
+      </ul>
+    </div>
+
+    <p class="text-block">
+      <strong>3 notions a ne pas confondre :</strong>
+    </p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Residence fiscale</div>
+          <div class="step-desc">Le pays ou tu paies tes impots. Determine par des criteres comme le temps passe, tes liens economiques, ta famille.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Domicile / Residence</div>
+          <div class="step-desc">L'adresse ou tu vis au quotidien. Tu peux avoir un domicile dans un pays sans y etre resident fiscal.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Nationalite / Passeport</div>
+          <div class="step-desc">Le pays dont tu es citoyen. N'a rien a voir avec la fiscalite (sauf pour les USA qui taxent leurs citoyens partout dans le monde).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert">
+      <div class="label">Cas particulier : les USA</div>
+      <p>Les Etats-Unis sont le seul grand pays a taxer ses citoyens <strong>ou qu'ils vivent dans le monde</strong>. Si tu as un passeport americain, tu dois declarer tes revenus mondiaux aux USA meme si tu vis a Dubai. C'est une exception mondiale.</p>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       SECTION 2: REGLES DE LA FRANCE
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">2. Les regles de la France</h2>
+
+    <p class="text-block">
+      La France est l'un des pays les plus agressifs en matiere de fiscalite. Si tu es resident fiscal francais, tu es impose sur tes <strong>revenus mondiaux</strong> (pas juste ce que tu gagnes en France). Voici les criteres que le fisc utilise pour decider si tu es "a eux".
+    </p>
+
+    <!-- VISUAL: Dark Dashboard Mockup -->
+    <div class="dashboard">
+      <div class="dash-toolbar">
+        <div class="dash-dot red"></div>
+        <div class="dash-dot yellow"></div>
+        <div class="dash-dot green"></div>
+        <div class="dash-url">fiscal-dashboard.app/comparatif</div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-title">Comparatif fiscal international</div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-name">Impot France</div>
+            <div class="metric-value red">45%</div>
+            <div class="metric-desc">Taux max sur le revenu</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-name">Dubai</div>
+            <div class="metric-value green">0%</div>
+            <div class="metric-desc">Impot sur le revenu</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-name">Andorre</div>
+            <div class="metric-value green">10%</div>
+            <div class="metric-desc">Taux maximum</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-name">Economie / 100K</div>
+            <div class="metric-value amber">35K</div>
+            <div class="metric-desc">Economie annuelle</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-name">Exit Tax seuil</div>
+            <div class="metric-value blue">800K</div>
+            <div class="metric-desc">En euros de titres</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-name">Conventions</div>
+            <div class="metric-value">130+</div>
+            <div class="metric-desc">Pays couverts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">La regle des 183 jours</h3>
+
+    <p class="text-block">
+      Tu as peut-etre entendu dire : "Si tu passes moins de 183 jours en France, tu n'es plus resident fiscal." C'est <strong>partiellement vrai, mais dangereux</strong> de s'y fier uniquement.
+    </p>
+
+    <p class="text-block">
+      Les 183 jours c'est un <strong>indice</strong>, pas une regle absolue. Le fisc francais utilise un <strong>faisceau d'indices</strong> pour determiner ta residence fiscale :
+    </p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Foyer d'habitation</div>
+          <div class="step-desc">Ou vit ta famille ? Si ta femme et tes enfants sont en France, le fisc considere que c'est ton foyer, meme si toi tu es a Dubai 10 mois par an.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Sejour principal</div>
+          <div class="step-desc">Ou passes-tu le plus de temps ? Les 183 jours entrent ici. Mais c'est un parmi plusieurs criteres.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Centre des interets economiques</div>
+          <div class="step-desc">Ou est ton business ? Ou sont tes clients ? Ou est ton compte bancaire principal ? Si ton CA vient a 80% de clients francais et que ton compte est au Credit Agricole, le fisc a un argument solide.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Activite professionnelle principale</div>
+          <div class="step-desc">Ou exerces-tu ta profession ? Si tu travailles pour des clients francais depuis ton laptop a Bali, la France peut considerer que ton activite est "en France".</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn">
+      <div class="label">Attention</div>
+      <p>Un seul de ces criteres suffit pour que la France te considere comme resident fiscal. Tu peux passer 100 jours en France et quand meme etre resident fiscal si ta famille y vit ou si ton business y est base.</p>
+    </div>
+
+    <!-- VISUAL: Comparison Side-by-Side -->
+    <div class="comparison">
+      <div class="compare-card bad">
+        <div class="compare-header"><span class="icon">&#x26A0;</span> Rester en France</div>
+        <ul class="compare-list">
+          <li>Taux max 45% sur le revenu</li>
+          <li>Exit tax sur titres > 800K</li>
+          <li>Surveillance CRS automatique</li>
+          <li>Double imposition possible</li>
+          <li>Charges sociales elevees</li>
+        </ul>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-header"><span class="icon">&#x2605;</span> Expatriation optimisee</div>
+        <ul class="compare-list">
+          <li>0 a 10% d'imposition</li>
+          <li>Libre mobilite internationale</li>
+          <li>Protection du patrimoine</li>
+          <li>Conventions bilaterales</li>
+          <li>Structures juridiques flexibles</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-heading" style="margin-top:2rem;">L'exit tax</h3>
+
+    <p class="text-block">
+      L'exit tax est un mecanisme qui se declenche quand tu quittes la France en detenant des <strong>participations d'au moins 800 000 euros</strong> (ou 50%+ d'une societe). C'est une taxe sur les <strong>plus-values latentes</strong> de tes titres : l'Etat calcule combien tu aurais gagne si tu les avais vendus le jour de ton depart.
+    </p>
+
+    <p class="text-block">
+      Concretement :
+    </p>
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Depart vers l'UE :</strong> sursis de paiement automatique de 2 ans, puis degrevement (= tu ne paies pas) si tu gardes tes titres</li>
+      <li style="margin-bottom:0.4rem;"><strong>Depart hors UE :</strong> sursis de 5 ans sur demande, degrevement au bout de 5 ans si tu n'as pas vendu</li>
+      <li style="margin-bottom:0.4rem;">Si tu vends tes titres pendant le sursis, tu paies la taxe</li>
+    </ul>
+
+    <!-- VISUAL: Exit Tax Flowchart -->
+    <div class="flowchart">
+      <div class="fc-step start">Tu quittes la France</div>
+      <div class="fc-arrow">&#x25BC;</div>
+      <div class="fc-step decision">Titres > 800K ou 50%+ d'une societe ?</div>
+      <div class="fc-arrow">&#x25BC;</div>
+      <div class="fc-branch-labels">
+        <span class="yes-label">OUI</span>
+        <span class="no-label">NON</span>
+      </div>
+      <div class="fc-branch">
+        <div class="fc-step yes">Exit tax declenchee<br><span style="font-size:0.8rem;font-weight:400;">Sursis UE: 2 ans<br>Sursis hors UE: 5 ans</span></div>
+        <div class="fc-step no">Pas d'exit tax<br><span style="font-size:0.8rem;font-weight:400;">Tu pars librement</span></div>
+      </div>
+      <div class="fc-arrow">&#x25BC;</div>
+      <div class="fc-step end">Si tu gardes tes titres : degrevement (tu ne paies rien)</div>
+    </div>
+
+    <div class="analogy">
+      <div class="label">Analogie</div>
+      <p>Imagine que tu as un tableau qui vaut 1 million. Tu l'as achete 200K. Si tu demenages a l'etranger, la France dit : "Attends, si tu le vendais aujourd'hui tu aurais 800K de plus-value, donc tu nous dois X% dessus." Mais si tu gardes ton tableau assez longtemps sans le vendre, ils finissent par lacher l'affaire.</p>
+    </div>
+
+    <h3 class="sub-heading" style="margin-top:2rem;">Declaration des comptes etrangers</h3>
+
+    <p class="text-block">
+      Si tu as un compte bancaire, un compte de trading, un wallet crypto, un compte PayPal ou meme un compte Wise a l'etranger, tu <strong>dois le declarer</strong> chaque annee dans ta declaration de revenus (formulaire 3916).
+    </p>
+
+    <div class="alert">
+      <div class="label">Amende : 1 500 euros par compte et par an</div>
+      <p>Chaque compte non declare, c'est 1 500 euros d'amende par an. Si le compte est dans un pays "non cooperatif" (liste noire), ca monte a 10 000 euros. Avec 5 comptes non declares pendant 3 ans, tu peux te retrouver avec 22 500 euros d'amendes.</p>
+    </div>
+
+    <h3 class="sub-heading" style="margin-top:2rem;">Conventions fiscales bilaterales</h3>
+
+    <p class="text-block">
+      La France a signe des conventions fiscales avec <strong>plus de 130 pays</strong>. Ces accords definissent quel pays a le droit de taxer quoi, pour eviter que tu paies des impots deux fois sur le meme revenu.
+    </p>
+
+    <p class="text-block">
+      Avant de t'installer quelque part, verifie <strong>toujours</strong> s'il existe une convention entre la France et ton pays de destination. Sans convention, tu risques la double imposition pure et simple.
+    </p>
+
+    <div class="alert">
+      <div class="label">Surveillance renforcee depuis 2026</div>
+      <p>Le fisc francais surveille activement les virements <strong>Wise, Revolut, N26 et les transactions crypto</strong>. Les neobanques et plateformes crypto sont desormais tenues de transmettre les informations de leurs clients francais a l'administration fiscale. Le CRS (Common Reporting Standard) couvre plus de 120 pays depuis 2017 : ton compte a Dubai, en Estonie ou a Maurice est visible.</p>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       SECTION 3: E-RESIDENCES DIGITALES
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">3. E-Residences digitales</h2>
+
+    <p class="text-block">
+      Une <strong>e-residence</strong>, c'est une identite numerique delivree par un pays qui te permet de creer et gerer une entreprise a distance dans ce pays. Ce n'est <strong>pas une residence fiscale</strong>, ce n'est <strong>pas un visa</strong>, et ca ne te donne <strong>pas le droit de vivre</strong> dans le pays. C'est un outil business, rien de plus.
+    </p>
+
+    <div class="analogy">
+      <div class="label">Analogie</div>
+      <p>C'est comme avoir une boite postale professionnelle dans un autre pays. Tu peux recevoir du courrier la-bas et y avoir une entreprise enregistree, mais ca ne veut pas dire que tu y habites. Tu dois quand meme payer tes impots la ou tu vis vraiment.</p>
+    </div>
+
+    <!-- VISUAL: E-Residence Cards -->
+    <div class="eresidence-cards">
+      <div class="eres-card blue-top">
+        <div class="eres-flag">&#x1F1EA;&#x1F1EA;</div>
+        <div class="eres-name">Estonie</div>
+        <div class="eres-price">130&#8364;</div>
+        <div class="eres-detail">0% reinvesti / 20% dividendes<br>100 000+ e-residents<br>Ideal : freelances, SaaS</div>
+      </div>
+      <div class="eres-card green-top">
+        <div class="eres-flag">&#x1F1F1;&#x1F1F9;</div>
+        <div class="eres-name">Lituanie</div>
+        <div class="eres-price">108&#8364;</div>
+        <div class="eres-detail">15% standard<br>Validite 3 ans<br>Ideal : fintech, acces bancaire UE</div>
+      </div>
+      <div class="eres-card orange-top">
+        <div class="eres-flag">&#x1F1EC;&#x1F1EA;</div>
+        <div class="eres-name">Georgie</div>
+        <div class="eres-price">1% tax</div>
+        <div class="eres-detail">Regime Small Business<br>Imposition territoriale<br>Cout de vie bas</div>
+      </div>
+      <div class="eres-card purple-top">
+        <div class="eres-flag">&#x1F1E6;&#x1F1F2;</div>
+        <div class="eres-name">Armenie</div>
+        <div class="eres-price">1% IT</div>
+        <div class="eres-detail">CA &lt;300K$ regime tech<br>Residence temporaire<br>Ideal : tech, startups</div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">Estonie - La pionniere</h3>
+
+    <p class="text-block">
+      L'Estonie a lance le premier programme d'e-residency au monde en 2014. Aujourd'hui, plus de <strong>100 000 e-residents</strong> de 180 pays utilisent ce programme.
+    </p>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Cout :</strong> 130 euros (frais de dossier)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Demande :</strong> 100% en ligne</li>
+      <li style="margin-bottom:0.4rem;"><strong>Structure :</strong> OU (equivalent d'une SARL), creee en ligne</li>
+      <li style="margin-bottom:0.4rem;"><strong>Fiscalite :</strong> 0% d'impot sur les benefices reinvestis, 20% sur les dividendes distribues</li>
+      <li style="margin-bottom:0.4rem;"><strong>Ideal pour :</strong> freelances, SaaS, services digitaux</li>
+    </ul>
+
+    <p class="text-block">
+      Site officiel : <a href="https://www.e-resident.gov.ee/" target="_blank" rel="noopener">e-resident.gov.ee</a>
+    </p>
+
+    <h3 class="sub-heading">Lituanie</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Cout :</strong> 90 euros + 18 euros de service</li>
+      <li style="margin-bottom:0.4rem;"><strong>Validite :</strong> 3 ans</li>
+      <li style="margin-bottom:0.4rem;"><strong>Structure :</strong> UAB (societe a responsabilite limitee)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Avantage :</strong> acces au marche bancaire lituanien (Revolut, EMI)</li>
+    </ul>
+
+    <p class="text-block">
+      Site officiel : <a href="https://www.migracija.lt/" target="_blank" rel="noopener">migracija.lt</a>
+    </p>
+
+    <h3 class="sub-heading">Georgie</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Impot :</strong> 1% (regime Small Business, CA inferieur a 500 000 GEL, soit environ 185 000 dollars)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Residence :</strong> facile a obtenir, regle des 183 jours</li>
+      <li style="margin-bottom:0.4rem;"><strong>Avantage :</strong> pas de taxe sur les revenus mondiaux (imposition territoriale)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Cout de vie :</strong> tres bas (Tbilissi ~800-1200 euros/mois)</li>
+    </ul>
+
+    <div class="warn">
+      <div class="label">Changement mars 2026</div>
+      <p>Depuis mars 2026, un work permit est obligatoire pour les etrangers travaillant en Georgie, y compris les digital nomads. Renseigne-toi avant de t'y installer.</p>
+    </div>
+
+    <h3 class="sub-heading">Armenie</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Impot IT :</strong> 1% (CA inferieur a 300 000 dollars, regime special tech)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Processus :</strong> residence temporaire, puis permanente</li>
+      <li style="margin-bottom:0.4rem;"><strong>Reforme 2026 :</strong> conditions en cours d'evolution, verifier les derniers textes</li>
+    </ul>
+
+    <h3 class="sub-heading" style="margin-top:2rem;margin-bottom:1.5rem;">Tableau comparatif des e-residences</h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Pays</th>
+            <th>Cout</th>
+            <th>Impot societe</th>
+            <th>Ideal pour</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Estonie</strong></td>
+            <td>130 euros</td>
+            <td>0% reinvesti / 20% dividendes</td>
+            <td>Freelances, SaaS, services en ligne</td>
+          </tr>
+          <tr>
+            <td><strong>Lituanie</strong></td>
+            <td>108 euros</td>
+            <td>15% standard</td>
+            <td>Fintech, acces bancaire UE</td>
+          </tr>
+          <tr>
+            <td><strong>Georgie</strong></td>
+            <td>Variable</td>
+            <td>1% (Small Business)</td>
+            <td>Petit CA, cout de vie bas</td>
+          </tr>
+          <tr>
+            <td><strong>Armenie</strong></td>
+            <td>Variable</td>
+            <td>1% (IT, CA &lt;300K$)</td>
+            <td>Tech, startups</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn">
+      <div class="label">Rappel important</div>
+      <p>Une e-residence ne change PAS ta residence fiscale. Si tu vis en France et que tu crees une OU estonienne, tu devras quand meme payer tes impots en France. L'e-residence est un outil de gestion d'entreprise, pas un outil d'optimisation fiscale en soi.</p>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       SECTION 4: RESIDENCES FISCALES POPULAIRES
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">4. Residences fiscales populaires</h2>
+
+    <p class="text-block">
+      Si tu veux vraiment changer de residence fiscale, il faut <strong>vraiment demenager</strong>. Voici les destinations les plus populaires chez les entrepreneurs.
+    </p>
+
+    <!-- VISUAL: Country Cards Grid -->
+    <div class="country-grid">
+      <div class="country-card gold">
+        <div class="country-flag">&#x1F1E6;&#x1F1EA;</div>
+        <div class="country-name">Dubai</div>
+        <div class="country-rate gold">0%</div>
+        <div class="country-tagline">Zero impot revenu</div>
+      </div>
+      <div class="country-card green-b">
+        <div class="country-flag">&#x1F1F5;&#x1F1F9;</div>
+        <div class="country-name">Portugal</div>
+        <div class="country-rate green-t">20%</div>
+        <div class="country-tagline">IFICI flat rate 10 ans</div>
+      </div>
+      <div class="country-card blue">
+        <div class="country-flag">&#x1F1E6;&#x1F1E9;</div>
+        <div class="country-name">Andorre</div>
+        <div class="country-rate blue-t">10%</div>
+        <div class="country-tagline">2h de Barcelone</div>
+      </div>
+      <div class="country-card teal">
+        <div class="country-flag">&#x1F1F2;&#x1F1FA;</div>
+        <div class="country-name">Ile Maurice</div>
+        <div class="country-rate teal-t">15%</div>
+        <div class="country-tagline">0% dividendes + PV</div>
+      </div>
+      <div class="country-card orange-b">
+        <div class="country-flag">&#x1F1F5;&#x1F1FE;</div>
+        <div class="country-name">Paraguay</div>
+        <div class="country-rate orange-t">0%</div>
+        <div class="country-tagline">Revenus etrangers = 0%</div>
+      </div>
+      <div class="country-card purple">
+        <div class="country-flag">&#x1F1E7;&#x1F1EC;</div>
+        <div class="country-name">Bulgarie</div>
+        <div class="country-rate purple-t">10%</div>
+        <div class="country-tagline">UE, cout de vie bas</div>
+      </div>
+    </div>
+
+    <!-- VISUAL: Tax Rate Comparison Bars -->
+    <div class="tax-bars">
+      <div class="tax-bar-row">
+        <div class="tax-bar-label">Dubai</div>
+        <div class="tax-bar-track">
+          <div class="tax-bar-fill" style="width:4%;background:#22C55E;min-width:36px;">0%</div>
+        </div>
+      </div>
+      <div class="tax-bar-row">
+        <div class="tax-bar-label">Paraguay</div>
+        <div class="tax-bar-track">
+          <div class="tax-bar-fill" style="width:4%;background:#22C55E;min-width:36px;">0%</div>
+        </div>
+      </div>
+      <div class="tax-bar-row">
+        <div class="tax-bar-label">Bulgarie</div>
+        <div class="tax-bar-track">
+          <div class="tax-bar-fill" style="width:22%;background:#8B5CF6;">10%</div>
+        </div>
+      </div>
+      <div class="tax-bar-row">
+        <div class="tax-bar-label">Andorre</div>
+        <div class="tax-bar-track">
+          <div class="tax-bar-fill" style="width:22%;background:#3B82F6;">10%</div>
+        </div>
+      </div>
+      <div class="tax-bar-row">
+        <div class="tax-bar-label">Ile Maurice</div>
+        <div class="tax-bar-track">
+          <div class="tax-bar-fill" style="width:33%;background:#14B8A6;">15%</div>
+        </div>
+      </div>
+      <div class="tax-bar-row">
+        <div class="tax-bar-label">Portugal</div>
+        <div class="tax-bar-track">
+          <div class="tax-bar-fill" style="width:44%;background:#F97316;">20%</div>
+        </div>
+      </div>
+      <div class="tax-bar-row">
+        <div class="tax-bar-label">France</div>
+        <div class="tax-bar-track">
+          <div class="tax-bar-fill" style="width:100%;background:#EF4444;">45%</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">Dubai / Emirats Arabes Unis</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Impot sur le revenu :</strong> 0%</li>
+      <li style="margin-bottom:0.4rem;"><strong>Impot sur les societes :</strong> 9% au-dela de 375 000 AED (~95K euros) depuis 2023, 0% en free zone sous conditions</li>
+      <li style="margin-bottom:0.4rem;"><strong>Free zone company :</strong> 1 000 a 5 000 dollars par an</li>
+      <li style="margin-bottom:0.4rem;"><strong>Visas :</strong> freelancer visa, investor visa, Golden Visa (2M AED immobilier)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Cout de vie :</strong> eleve (logement ~1 500-3 000 euros/mois pour un studio/1 chambre)</li>
+    </ul>
+
+    <div class="why">
+      <div class="label">Pourquoi Dubai attire</div>
+      <p>Zero impot sur le revenu personnel, infrastructure mondiale, hub business, communaute francophone importante, vols directs vers partout. Mais le cout de vie est eleve et il faut y vivre vraiment (la France verifie).</p>
+    </div>
+
+    <h3 class="sub-heading">Portugal (IFICI, ex-NHR)</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1rem;">
+      <li style="margin-bottom:0.4rem;"><strong>NHR :</strong> programme ferme fin 2024</li>
+      <li style="margin-bottom:0.4rem;"><strong>Remplacant :</strong> IFICI (Incentivo Fiscal a Investigacao Cientifica e Inovacao)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Taux :</strong> 20% flat sur les revenus qualifies pendant 10 ans</li>
+      <li style="margin-bottom:0.4rem;"><strong>Conditions :</strong> ne pas avoir ete resident fiscal au Portugal les 5 annees precedentes</li>
+    </ul>
+
+    <div class="warn">
+      <div class="label">Attention aux changements</div>
+      <p>Le Portugal change ses regles fiscales regulierement. Le NHR qui attirait tout le monde a ete supprime. L'IFICI est plus restrictif. Verifie toujours les conditions actuelles avec un avocat local avant de te decider.</p>
+    </div>
+
+    <h3 class="sub-heading">Andorre</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Impot max :</strong> 10% (tranches progressives)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Residence :</strong> via investissement de 400 000 euros minimum (immobilier ou depot)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Structure :</strong> SL (societe limitee), 10% impot societes</li>
+      <li style="margin-bottom:0.4rem;"><strong>Avantage :</strong> a 2h de Barcelone et Toulouse, qualite de vie, securite</li>
+      <li style="margin-bottom:0.4rem;"><strong>Inconvenient :</strong> petit pays, marche local limite, pas dans l'UE</li>
+    </ul>
+
+    <h3 class="sub-heading">Ile Maurice</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Premium Visa :</strong> 1 500 dollars par an</li>
+      <li style="margin-bottom:0.4rem;"><strong>Flat tax :</strong> 15%</li>
+      <li style="margin-bottom:0.4rem;"><strong>Dividendes :</strong> 0% de taxe</li>
+      <li style="margin-bottom:0.4rem;"><strong>Plus-values :</strong> 0% de taxe</li>
+      <li style="margin-bottom:0.4rem;"><strong>Avantage :</strong> francophone, cadre de vie, decalage horaire raisonnable avec l'Europe (+2h/+3h)</li>
+    </ul>
+
+    <h3 class="sub-heading">Paraguay</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Programme :</strong> SUACE</li>
+      <li style="margin-bottom:0.4rem;"><strong>Investissement :</strong> 70 000 dollars (etale sur 10 ans)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Residence permanente :</strong> obtenue en 3 mois</li>
+      <li style="margin-bottom:0.4rem;"><strong>Fiscalite :</strong> 0% d'impot sur les revenus de source etrangere (imposition territoriale)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Citoyennete :</strong> accessible en 3 ans</li>
+      <li style="margin-bottom:0.4rem;"><strong>Inconvenient :</strong> pays en developpement, infrastructures limitees</li>
+    </ul>
+
+    <h3 class="sub-heading" style="margin-top:2rem;margin-bottom:1.5rem;">Autres destinations notables</h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Pays</th>
+            <th>Impot</th>
+            <th>Point fort</th>
+            <th>Point faible</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bulgarie</strong></td>
+            <td>10% flat tax</td>
+            <td>UE, cout de vie tres bas</td>
+            <td>Infrastructures, corruption</td>
+          </tr>
+          <tr>
+            <td><strong>Malte</strong></td>
+            <td>15% minimum effectif</td>
+            <td>UE, anglophone, pas de taxe sur revenus etrangers non rapatries</td>
+            <td>Ile, marche petit</td>
+          </tr>
+          <tr>
+            <td><strong>Chypre</strong></td>
+            <td>12.5% corporate, 0% dividendes</td>
+            <td>Non-dom 17 ans, UE, anglophone</td>
+            <td>Division du pays, marche limite</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary">
+      <div class="label">A retenir</div>
+      <p>Il n'y a pas de destination "parfaite". Le choix depend de ton CA, de ta situation familiale, de ton style de vie et de tes objectifs a long terme. Un freelance a 50K de CA et un e-commercant a 500K n'auront pas la meme strategie.</p>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       SECTION 5: PASSEPORTS PAR INVESTISSEMENT
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">5. Passeports par investissement (CBI)</h2>
+
+    <p class="text-block">
+      Certains pays vendent leur citoyennete. On appelle ca <strong>CBI</strong> (Citizenship By Investment). Tu investis une somme, tu obtiens un passeport. C'est 100% legal et encadre par des lois.
+    </p>
+
+    <div class="analogy">
+      <div class="label">Analogie</div>
+      <p>C'est comme acheter un abonnement premium a un pays : tu paies un droit d'entree, et en retour tu obtiens un passeport qui te donne acces a 130-150 pays sans visa. C'est un "plan B" pour ta mobilite internationale.</p>
+    </div>
+
+    <!-- VISUAL: CBI Passport Cards -->
+    <div class="passport-grid">
+      <div class="passport-card best">
+        <div class="passport-tag">Le moins cher</div>
+        <div class="passport-flag">&#x1F1E9;&#x1F1F2;</div>
+        <div class="passport-name">Dominique</div>
+        <div class="passport-price">100K$</div>
+        <div class="passport-detail">3-4 mois</div>
+        <div class="passport-detail">140+ pays sans visa</div>
+      </div>
+      <div class="passport-card">
+        <div class="passport-tag fast">Le plus rapide</div>
+        <div class="passport-flag">&#x1F1FB;&#x1F1FA;</div>
+        <div class="passport-name">Vanuatu</div>
+        <div class="passport-price">130K$</div>
+        <div class="passport-detail">1-2 mois</div>
+        <div class="passport-detail">130+ pays, 0% impot</div>
+      </div>
+      <div class="passport-card">
+        <div class="passport-tag usa">Acces E-2 USA</div>
+        <div class="passport-flag">&#x1F1EC;&#x1F1E9;</div>
+        <div class="passport-name">Grenade</div>
+        <div class="passport-price">235K$</div>
+        <div class="passport-detail">4-6 mois</div>
+        <div class="passport-detail">145+ pays sans visa</div>
+      </div>
+      <div class="passport-card">
+        <div class="passport-flag">&#x1F1F0;&#x1F1F3;</div>
+        <div class="passport-name">St Kitts</div>
+        <div class="passport-price">250K$</div>
+        <div class="passport-detail">3-6 mois</div>
+        <div class="passport-detail">155+ pays, depuis 1984</div>
+      </div>
+      <div class="passport-card">
+        <div class="passport-tag usa">Acces E-2 USA</div>
+        <div class="passport-flag">&#x1F1F9;&#x1F1F7;</div>
+        <div class="passport-name">Turquie</div>
+        <div class="passport-price">400K$</div>
+        <div class="passport-detail">3-6 mois</div>
+        <div class="passport-detail">110+ pays, immobilier</div>
+      </div>
+      <div class="passport-card">
+        <div class="passport-flag">&#x1F1EF;&#x1F1F4;</div>
+        <div class="passport-name">Jordanie</div>
+        <div class="passport-price">750K$</div>
+        <div class="passport-detail">3-6 mois</div>
+        <div class="passport-detail">50+ pays</div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Pays</th>
+            <th>Cout minimum</th>
+            <th>Delai</th>
+            <th>Acces sans visa</th>
+            <th>Bonus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dominique</strong></td>
+            <td>100K$ donation</td>
+            <td>3-4 mois</td>
+            <td>140+ pays</td>
+            <td>Le moins cher</td>
+          </tr>
+          <tr>
+            <td><strong>Vanuatu</strong></td>
+            <td>130K$</td>
+            <td>1-2 mois</td>
+            <td>130+ pays</td>
+            <td>Le plus rapide, 0% impot revenu</td>
+          </tr>
+          <tr>
+            <td><strong>Antigua & Barbuda</strong></td>
+            <td>230K$ donation</td>
+            <td>3-6 mois</td>
+            <td>150+ pays</td>
+            <td>Famille incluse</td>
+          </tr>
+          <tr>
+            <td><strong>Grenade</strong></td>
+            <td>235K$ donation</td>
+            <td>4-6 mois</td>
+            <td>145+ pays</td>
+            <td>Acces visa E-2 USA</td>
+          </tr>
+          <tr>
+            <td><strong>St Kitts & Nevis</strong></td>
+            <td>250K$ donation</td>
+            <td>3-6 mois</td>
+            <td>155+ pays</td>
+            <td>Programme le plus ancien (1984)</td>
+          </tr>
+          <tr>
+            <td><strong>Egypte</strong></td>
+            <td>250K$ + 10K$ frais</td>
+            <td>~6 mois</td>
+            <td>50+ pays</td>
+            <td>Passeport africain</td>
+          </tr>
+          <tr>
+            <td><strong>Turquie</strong></td>
+            <td>400K$ immobilier</td>
+            <td>3-6 mois</td>
+            <td>110+ pays</td>
+            <td>Acces E-2 USA, marche immobilier</td>
+          </tr>
+          <tr>
+            <td><strong>Jordanie</strong></td>
+            <td>750K$ minimum</td>
+            <td>3-6 mois</td>
+            <td>50+ pays</td>
+            <td>Stabilite regionale</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn">
+      <div class="label">Attention</div>
+      <p>Un second passeport ne change pas ta residence fiscale. C'est un outil de mobilite, pas d'optimisation fiscale directe. Si tu vis en France avec un passeport de la Dominique, tu paies toujours tes impots en France.</p>
+    </div>
+
+    <div class="why">
+      <div class="label">Pourquoi prendre un second passeport</div>
+      <ul>
+        <li><strong>Plan B :</strong> si ton pays d'origine devient instable</li>
+        <li><strong>Mobilite :</strong> voyager sans visa dans 130-155 pays</li>
+        <li><strong>Banque :</strong> ouvrir des comptes bancaires plus facilement</li>
+        <li><strong>Heritage :</strong> transmettre la citoyennete a tes enfants</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       SECTION 6: STRUCTURES JURIDIQUES
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">6. Structures juridiques</h2>
+
+    <p class="text-block">
+      La structure juridique, c'est le "vehicule" que tu utilises pour ton business. Chaque pays propose ses propres types de societes, avec des avantages et inconvenients differents.
+    </p>
+
+    <!-- VISUAL: Structure Comparison Grid -->
+    <div class="struct-grid">
+      <div class="struct-card">
+        <div class="struct-icon">&#x1F1FA;&#x1F1F8;</div>
+        <div class="struct-name">LLC Wyoming</div>
+        <div class="struct-country">USA</div>
+        <div class="struct-cost">$100</div>
+        <div class="struct-desc">Pass-through, 0% state tax, privacy</div>
+      </div>
+      <div class="struct-card">
+        <div class="struct-icon">&#x1F1EC;&#x1F1E7;</div>
+        <div class="struct-name">LTD</div>
+        <div class="struct-country">Royaume-Uni</div>
+        <div class="struct-cost">&#163;13</div>
+        <div class="struct-desc">Credibilite, acces bancaire, 19-25%</div>
+      </div>
+      <div class="struct-card">
+        <div class="struct-icon">&#x1F1EA;&#x1F1EA;</div>
+        <div class="struct-name">OU</div>
+        <div class="struct-country">Estonie</div>
+        <div class="struct-cost">&#8364;190</div>
+        <div class="struct-desc">100% digital, UE, 0% reinvesti</div>
+      </div>
+      <div class="struct-card">
+        <div class="struct-icon">&#x1F1E6;&#x1F1EA;</div>
+        <div class="struct-name">Free Zone</div>
+        <div class="struct-country">UAE</div>
+        <div class="struct-cost">$5K+</div>
+        <div class="struct-desc">0% en zone franche, visa inclus</div>
+      </div>
+      <div class="struct-card">
+        <div class="struct-icon">&#x1F1FB;&#x1F1EC;</div>
+        <div class="struct-name">BVI IBC</div>
+        <div class="struct-country">Iles Vierges</div>
+        <div class="struct-cost">$1.5K</div>
+        <div class="struct-desc">0% impot, privacy elevee</div>
+      </div>
+      <div class="struct-card">
+        <div class="struct-icon">&#x1F1F1;&#x1F1FA;</div>
+        <div class="struct-name">SOPARFI</div>
+        <div class="struct-country">Luxembourg</div>
+        <div class="struct-cost">&#8364;&#8364;&#8364;</div>
+        <div class="struct-desc">Holding, multi-societes, expert only</div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading" style="margin-top:1rem;">LLC US (Wyoming / Delaware)</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Cout creation :</strong> 100-300 dollars</li>
+      <li style="margin-bottom:0.4rem;"><strong>State tax Wyoming :</strong> 0 dollar</li>
+      <li style="margin-bottom:0.4rem;"><strong>Agent registre :</strong> ~100 dollars/an</li>
+      <li style="margin-bottom:0.4rem;"><strong>Privacy :</strong> noms des membres non publics (Wyoming)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Fiscalite :</strong> pass-through (les revenus "passent" a toi personnellement, pas d'impot au niveau de la LLC si tu n'es pas resident US)</li>
+    </ul>
+
+    <div class="why">
+      <div class="label">Pourquoi c'est populaire</div>
+      <p>La LLC US est souvent le meilleur choix pour debuter : facile a creer, pas chere, acceptee par tous les processeurs de paiement (Stripe, PayPal), et la fiscalite est transparente si tu n'es pas resident americain. Tu paies tes impots dans ton pays de residence, pas aux USA.</p>
+    </div>
+
+    <h3 class="sub-heading">LTD UK (Royaume-Uni)</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Cout creation :</strong> 13 livres sterling</li>
+      <li style="margin-bottom:0.4rem;"><strong>Companies House :</strong> registre public (tes infos sont visibles)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Corporate tax :</strong> 19% (benefices &lt; 50K livres), 25% au-dela</li>
+      <li style="margin-bottom:0.4rem;"><strong>Avantage :</strong> credibilite, acces au marche UK, banques faciles</li>
+    </ul>
+
+    <h3 class="sub-heading">OU Estonienne</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Creation :</strong> via e-residency, en ligne</li>
+      <li style="margin-bottom:0.4rem;"><strong>Impot :</strong> 0% sur benefices reinvestis, 20% sur dividendes</li>
+      <li style="margin-bottom:0.4rem;"><strong>Comptabilite :</strong> obligatoire, ~100-200 euros/mois via prestataire agree</li>
+      <li style="margin-bottom:0.4rem;"><strong>Avantage :</strong> tout digital, UE, TVA intracommunautaire</li>
+    </ul>
+
+    <h3 class="sub-heading">Free Zone UAE</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1.5rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Cout :</strong> 1 000 a 5 000 dollars/an selon la free zone</li>
+      <li style="margin-bottom:0.4rem;"><strong>Visa :</strong> inclus dans le package</li>
+      <li style="margin-bottom:0.4rem;"><strong>Impot :</strong> 0% en free zone sous conditions (revenus qualifies)</li>
+      <li style="margin-bottom:0.4rem;"><strong>Inconvenient :</strong> restrictions pour facturer des clients locaux UAE</li>
+    </ul>
+
+    <h3 class="sub-heading">Offshore classique (BVI, Seychelles, Belize)</h3>
+
+    <ul class="text-block" style="padding-left:1.25rem;margin-bottom:1rem;">
+      <li style="margin-bottom:0.4rem;"><strong>Impot :</strong> 0% dans la juridiction</li>
+      <li style="margin-bottom:0.4rem;"><strong>Cout :</strong> 500-2 000 dollars/an</li>
+      <li style="margin-bottom:0.4rem;"><strong>Privacy :</strong> elevee</li>
+    </ul>
+
+    <div class="alert">
+      <div class="label">Attention : mal vu par les banques</div>
+      <p>Les societes offshore classiques (BVI, Seychelles, Panama) sont de plus en plus difficiles a utiliser. Les banques refusent d'ouvrir des comptes, les processeurs de paiement les rejettent, et les administrations fiscales les scrutent. A eviter pour un business legitime en 2026.</p>
+    </div>
+
+    <h3 class="sub-heading">Holding Luxembourg / Chypre</h3>
+
+    <p class="text-block">
+      Les structures de holding au Luxembourg (SOPARFI) ou a Chypre sont des outils puissants pour des montages multi-societes, mais elles ne sont <strong>pas pour les debutants</strong>. Elles necessitent un avocat specialise, un comptable, et un CA suffisant pour justifier les couts.
+    </p>
+
+    <div class="tips">
+      <div class="label">Pour debuter, le choix simple</div>
+      <p>Si tu debutes et que tu vends en ligne : <strong>LLC Wyoming</strong> (la plus simple, la moins chere, acceptee partout). Si tu veux rester en Europe : <strong>OU Estonienne</strong> via e-residency. Si tu es a Dubai : <strong>Free Zone company</strong>.</p>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       SECTION 7: 5 PIEGES A EVITER
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">7. Les 5 pieges a eviter</h2>
+
+    <p class="text-block">
+      L'optimisation fiscale est legale. La fraude fiscale ne l'est pas. Et la frontiere est parfois fine. Voici les 5 erreurs les plus courantes qui peuvent te couter tres cher.
+    </p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num" style="background:#EF4444;">1</div>
+        <div class="step-content">
+          <div class="step-title">Croire que 183 jours = tranquille</div>
+          <div class="step-desc">Comme on l'a vu, les 183 jours ne sont qu'un indice parmi d'autres. Si ta famille, ton business ou ton patrimoine sont en France, tu restes resident fiscal francais meme en passant 200 jours a Dubai.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#EF4444;">2</div>
+        <div class="step-content">
+          <div class="step-title">Garder sa residence principale en France</div>
+          <div class="step-desc">Si tu gardes un appartement en France "au cas ou", le fisc peut l'utiliser comme preuve que ton foyer est toujours en France. Quand tu pars, tu pars vraiment : vends ou loue ton logement francais.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#EF4444;">3</div>
+        <div class="step-content">
+          <div class="step-title">Ignorer l'exit tax</div>
+          <div class="step-desc">Si tu detiens des titres de plus de 800K euros, tu dois declarer l'exit tax AVANT de partir. Ne pas le faire peut entrainer des penalites lourdes et un redressement retroactif.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#EF4444;">4</div>
+        <div class="step-content">
+          <div class="step-title">Ne pas declarer les comptes etrangers</div>
+          <div class="step-desc">Wise, Revolut, N26, Binance, PayPal... Tous tes comptes etrangers doivent etre declares. 1 500 euros d'amende par compte et par an. Le fisc les voit grace a l'echange automatique (CRS).</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#EF4444;">5</div>
+        <div class="step-content">
+          <div class="step-title">Croire que le fisc ne voit pas</div>
+          <div class="step-desc">Le CRS (Common Reporting Standard) est en place depuis 2017 dans plus de 120 pays. Les banques du monde entier transmettent automatiquement les infos de leurs clients aux administrations fiscales de leur pays de residence. Ton compte a Dubai, Singapour ou Maurice est visible par le fisc francais.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert">
+      <div class="label">La realite</div>
+      <p>L'optimisation fiscale, ca se fait avec un avocat fiscaliste, des preuves de vie a l'etranger (bail, factures, billets d'avion, abonnements locaux), et une vraie rupture avec la France. Les "montages en ligne a 500 euros" vendus par des influenceurs sur YouTube finissent souvent en redressement fiscal.</p>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       SECTION 8: PAR OU COMMENCER
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">8. Par ou commencer ?</h2>
+
+    <p class="text-block">
+      Tu es convaincu que l'optimisation fiscale legale t'interesse ? Voici les etapes concretes pour avancer sans te bruler.
+    </p>
+
+    <!-- VISUAL: Process Timeline Bar -->
+    <div class="process-timeline">
+      <div class="pt-title">Les 5 phases du processus</div>
+      <div class="timeline-bar">
+        <div class="timeline-phase p1">Objectifs</div>
+        <div class="timeline-phase p2">Evaluation</div>
+        <div class="timeline-phase p3">Avocat fiscal</div>
+        <div class="timeline-phase p4">Setup</div>
+        <div class="timeline-phase p5">Preuves</div>
+      </div>
+      <div class="timeline-labels">
+        <span class="l1">Semaine 1</span>
+        <span class="l2">Semaine 2</span>
+        <span class="l3">Mois 1-2</span>
+        <span class="l4">Mois 2-3</span>
+        <span class="l5">Continu</span>
+      </div>
+    </div>
+
+    <div class="steps-label">Les 5 etapes</div>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Definir tes objectifs</div>
+          <div class="step-desc">Qu'est-ce que tu veux exactement ? Reduire tes impots ? Avoir un plan B (second passeport) ? Plus de mobilite internationale ? Un mix de tout ca ? Ecris-le noir sur blanc.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Evaluer ta situation actuelle</div>
+          <div class="step-desc">Quel est ton CA annuel ? Ton patrimoine ? Tu as une famille, des enfants scolarises en France ? Des biens immobiliers ? Plus ta situation est complexe, plus tu as besoin d'accompagnement.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Consulter un avocat fiscaliste international</div>
+          <div class="step-desc">C'est NON NEGOCIABLE. Pas un comptable classique, pas un "coach fiscal" sur YouTube. Un avocat fiscaliste specialise en mobilite internationale. Budget : 500-2 000 euros pour une premiere consultation complete.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Choisir ta structure + residence</div>
+          <div class="step-desc">Avec ton avocat, determine la meilleure combinaison structure juridique + pays de residence pour ton profil. Fais un test : passe 1-2 mois dans le pays cible avant de t'engager.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Documenter TOUT</div>
+          <div class="step-desc">Garde des preuves de ta vie a l'etranger : bail d'appartement, factures d'electricite, abonnements locaux (salle de sport, internet), billets d'avion, recu de supermarche. En cas de controle fiscal, c'est ta meilleure defense.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="label">La regle d'or</div>
+      <p>L'optimisation fiscale legale, c'est <strong>3 choses</strong> : un vrai demenagement, une vraie structure, et de vraies preuves. Si l'un des trois manque, tu t'exposes a un redressement.</p>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       SECTION 9: LIENS UTILES
+  ============================ -->
+  <div class="section">
+    <h2 class="section-title">9. Liens et ressources utiles</h2>
+
+    <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:1rem;">Sites officiels e-residences</h3>
+
+    <ul class="links-list">
+      <li>
+        <span class="link-cat">Estonie</span>
+        <a href="https://www.e-resident.gov.ee/" target="_blank" rel="noopener">e-resident.gov.ee</a> - Programme officiel d'e-residency
+      </li>
+      <li>
+        <span class="link-cat">Lituanie</span>
+        <a href="https://www.migracija.lt/" target="_blank" rel="noopener">migracija.lt</a> - Service des migrations
+      </li>
+      <li>
+        <span class="link-cat">Dubai Free Zones</span>
+        <a href="https://www.dmcc.ae/" target="_blank" rel="noopener">dmcc.ae</a> - DMCC Free Zone |
+        <a href="https://www.ifza.com/" target="_blank" rel="noopener">ifza.com</a> - IFZA
+      </li>
+    </ul>
+
+    <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:1rem;margin-top:1.5rem;">Cabinets recommandes</h3>
+
+    <ul class="links-list">
+      <li>
+        <span class="link-cat">Big 4 (international)</span>
+        <a href="https://www.ey.com/fr_fr" target="_blank" rel="noopener">EY France</a> - Ernst & Young, departement mobilite internationale
+      </li>
+      <li>
+        <span class="link-cat">Big 4 (international)</span>
+        <a href="https://www.pwc.fr/" target="_blank" rel="noopener">PwC France</a> - PricewaterhouseCoopers
+      </li>
+      <li>
+        <span class="link-cat">Cabinet specialise FR</span>
+        Roche & Cie - Cabinet de gestion de patrimoine international (Bordeaux/Paris)
+      </li>
+      <li>
+        <span class="link-cat">Cabinet specialise FR</span>
+        Jeantet - Cabinet d'avocats international (Paris)
+      </li>
+      <li>
+        <span class="link-cat">Cabinet specialise FR</span>
+        AlterTax - Avocats fiscalistes (Paris)
+      </li>
+    </ul>
+
+    <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:1rem;margin-top:1.5rem;">Communautes et ressources</h3>
+
+    <ul class="links-list">
+      <li>
+        <span class="link-cat">Communaute</span>
+        <a href="https://nomadcapitalist.com/" target="_blank" rel="noopener">Nomad Capitalist</a> - Strategies de mobilite internationale (anglais)
+      </li>
+      <li>
+        <span class="link-cat">Forum</span>
+        <a href="https://www.expatforum.com/" target="_blank" rel="noopener">ExpatForum</a> - Communaute d'expatries (anglais)
+      </li>
+      <li>
+        <span class="link-cat">Officiel FR</span>
+        <a href="https://www.impots.gouv.fr/" target="_blank" rel="noopener">impots.gouv.fr</a> - Administration fiscale francaise
+      </li>
+      <li>
+        <span class="link-cat">Conventions fiscales</span>
+        <a href="https://www.impots.gouv.fr/international-professionnel/les-conventions-internationales" target="_blank" rel="noopener">Liste des conventions fiscales</a> - Site officiel des impots
+      </li>
+    </ul>
+
+    <div class="warn">
+      <div class="label">Disclaimer</div>
+      <p>Ce module est un guide d'information generale. Il ne constitue pas un conseil juridique ou fiscal. Les lois fiscales changent constamment. Consulte toujours un professionnel qualifie avant de prendre une decision qui impacte ta fiscalite.</p>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       NAV RETOUR
+  ============================ -->
+  <nav style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #E5E7EB;display:flex;justify-content:space-between;align-items:center;">
+    <a href="fisc-index.html" style="color:#10B981;font-weight:700;font-size:0.95rem;text-decoration:none;">&#8592; Retour a l'index</a>
+    <a href="fisc-02-paiements.html" style="color:#10B981;font-weight:700;font-size:0.95rem;text-decoration:none;">Module 2 &#8594;</a>
+  </nav>
+
+</main>
+
+</body>
+</html>
